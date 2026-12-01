@@ -3,12 +3,12 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "database/*"
   ],
   "scripts": {
     "dev:web": "npm run dev -w apps/web",
-    "dev:api": "npm run start:dev -w apps/api",
-    "build": "npm run build -w packages/contracts && npm run build -w packages/database && npm run build -w apps/api && npm run build -w apps/web",
+    "build:web": "npm run build -w apps/web",
+    "test:web": "npm run test -w apps/web",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
