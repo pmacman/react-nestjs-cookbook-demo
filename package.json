@@ -1,9 +1,9 @@
 {
-  "name": "@react-nestjs-cookbook-demo",
+  "name": "@cookbook",
   "private": true,
   "workspaces": [
     "apps/*",
-    "database/*"
+    "database"
   ],
   "scripts": {
     "dev:web": "npm run dev -w apps/web",
@@ -12,9 +12,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:generate": "npm run db:generate -w packages/database",
-    "db:migrate": "npm run db:migrate -w packages/database",
-    "db:studio": "npm run db:studio -w packages/database",
+    "db:generate": "npm run db:generate -w database",
+    "db:migrate": "npm run db:migrate -w database",
+    "db:studio": "npm run db:studio -w database",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down"
   },

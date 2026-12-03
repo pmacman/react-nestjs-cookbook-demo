@@ -1,5 +1,5 @@
 {
-  "name": "@react-nestjs-cookbook-demo/database",
+  "name": "@cookbook/database",
   "version": "0.0.0",
   "private": true,
   "type": "commonjs",
@@ -19,6 +19,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/node": "^25.0.10",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11"
   }
