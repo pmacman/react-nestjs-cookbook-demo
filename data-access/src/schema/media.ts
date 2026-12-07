@@ -13,7 +13,7 @@ const bytea = customType<{
   },
 });
 
-export const media = pgTable(
+export const mediaTable = pgTable(
   'media',
   {
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -38,4 +38,4 @@ export const media = pgTable(
   ],
 );
 
-export type Media = typeof media.$inferSelect;
+export type Media = typeof mediaTable.$inferSelect;

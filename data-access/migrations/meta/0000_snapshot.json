@@ -1,5 +1,5 @@
 {
-  "id": "79698233-d8b4-4d3f-8af4-a227841d6147",
+  "id": "f9369dc5-9775-427c-b8b5-c97d03893e8c",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -564,10 +564,10 @@
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
-        "recipe_tag_tag_id_tags_id_fk": {
-          "name": "recipe_tag_tag_id_tags_id_fk",
+        "recipe_tag_tag_id_tag_id_fk": {
+          "name": "recipe_tag_tag_id_tag_id_fk",
           "tableFrom": "recipe_tag",
-          "tableTo": "tags",
+          "tableTo": "tag",
           "columnsFrom": [
             "tag_id"
           ],
@@ -592,8 +592,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.tags": {
-      "name": "tags",
+    "public.tag": {
+      "name": "tag",
       "schema": "",
       "columns": {
         "id": {
@@ -603,7 +603,7 @@
           "notNull": true,
           "identity": {
             "type": "always",
-            "name": "tags_id_seq",
+            "name": "tag_id_seq",
             "schema": "public",
             "increment": "1",
             "startWith": "1",
@@ -624,8 +624,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "tags_name_unique": {
-          "name": "tags_name_unique",
+        "tag_name_unique": {
+          "name": "tag_name_unique",
           "nullsNotDistinct": false,
           "columns": [
             "name"

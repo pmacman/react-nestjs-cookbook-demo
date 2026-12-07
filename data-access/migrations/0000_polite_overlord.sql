@@ -65,10 +65,10 @@ CREATE TABLE "recipe_tag" (
 	CONSTRAINT "recipe_tag_recipe_id_tag_id_pk" PRIMARY KEY("recipe_id","tag_id")
 );
 --> statement-breakpoint
-CREATE TABLE "tags" (
-	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "tags_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
+CREATE TABLE "tag" (
+	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "tag_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),
 	"name" text NOT NULL,
-	CONSTRAINT "tags_name_unique" UNIQUE("name")
+	CONSTRAINT "tag_name_unique" UNIQUE("name")
 );
 --> statement-breakpoint
 ALTER TABLE "recipe" ADD CONSTRAINT "recipe_difficulty_id_difficulty_id_fk" FOREIGN KEY ("difficulty_id") REFERENCES "public"."difficulty"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
@@ -77,7 +77,7 @@ ALTER TABLE "recipe" ADD CONSTRAINT "recipe_image_id_media_id_fk" FOREIGN KEY ("
 ALTER TABLE "recipe_meal_type" ADD CONSTRAINT "recipe_meal_type_recipe_id_recipe_id_fk" FOREIGN KEY ("recipe_id") REFERENCES "public"."recipe"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "recipe_meal_type" ADD CONSTRAINT "recipe_meal_type_meal_type_id_meal_type_id_fk" FOREIGN KEY ("meal_type_id") REFERENCES "public"."meal_type"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "recipe_tag" ADD CONSTRAINT "recipe_tag_recipe_id_recipe_id_fk" FOREIGN KEY ("recipe_id") REFERENCES "public"."recipe"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "recipe_tag" ADD CONSTRAINT "recipe_tag_tag_id_tags_id_fk" FOREIGN KEY ("tag_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "recipe_tag" ADD CONSTRAINT "recipe_tag_tag_id_tag_id_fk" FOREIGN KEY ("tag_id") REFERENCES "public"."tag"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "idx_recipes_difficulty_id" ON "recipe" USING btree ("difficulty_id");--> statement-breakpoint
 CREATE INDEX "idx_recipes_cuisine_id" ON "recipe" USING btree ("cuisine_id");--> statement-breakpoint
 CREATE INDEX "idx_recipes_image_id" ON "recipe" USING btree ("image_id");--> statement-breakpoint

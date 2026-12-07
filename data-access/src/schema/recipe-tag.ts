@@ -1,17 +1,17 @@
 import { index, integer, pgTable, primaryKey } from 'drizzle-orm/pg-core';
-import { recipe } from './recipe';
-import { tags } from './tag';
+import { recipeTable } from './recipe';
+import { tagTable } from './tag';
 
-export const recipeTag = pgTable(
+export const recipeTagTable = pgTable(
   'recipe_tag',
   {
     recipeId: integer('recipe_id')
       .notNull()
-      .references(() => recipe.id, { onDelete: 'cascade' }),
+      .references(() => recipeTable.id, { onDelete: 'cascade' }),
 
     tagId: integer('tag_id')
       .notNull()
-      .references(() => tags.id, { onDelete: 'cascade' }),
+      .references(() => tagTable.id, { onDelete: 'cascade' }),
   },
   (table) => [
     primaryKey({
@@ -22,4 +22,4 @@ export const recipeTag = pgTable(
   ],
 );
 
-export type RecipeTag = typeof recipeTag.$inferSelect;
+export type RecipeTag = typeof recipeTagTable.$inferSelect;

@@ -3,7 +3,7 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "database"
+    "data-access"
   ],
   "scripts": {
     "dev:web": "npm run dev -w apps/web",
@@ -12,11 +12,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:generate": "npm run db:generate -w database",
-    "db:migrate": "npm run db:migrate -w database",
-    "db:studio": "npm run db:studio -w database",
+    "db:generate": "npm run db:generate -w data-access",
+    "db:migrate": "npm run db:migrate -w data-access",
+    "db:import": "npm run db:import -w data-access",
+    "db:studio": "npm run db:studio -w data-access",
     "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "test:integration": "npm run test:integration -w data-access"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

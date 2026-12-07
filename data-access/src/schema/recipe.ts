@@ -1,10 +1,10 @@
 import { sql } from 'drizzle-orm';
 import { check, index, integer, numeric, pgTable, text } from 'drizzle-orm/pg-core';
-import { cuisine } from './cuisine';
-import { difficulty } from './difficulty';
-import { media } from './media';
+import { cuisineTable } from './cuisine';
+import { difficultyTable } from './difficulty';
+import { mediaTable } from './media';
 
-export const recipe = pgTable(
+export const recipeTable = pgTable(
   'recipe',
   {
     id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
@@ -17,15 +17,15 @@ export const recipe = pgTable(
 
     difficultyId: integer('difficulty_id')
       .notNull()
-      .references(() => difficulty.id),
+      .references(() => difficultyTable.id),
 
     cuisineId: integer('cuisine_id')
       .notNull()
-      .references(() => cuisine.id),
+      .references(() => cuisineTable.id),
 
     caloriesPerServing: integer('calories_per_serving').notNull(),
 
-    imageId: integer('image_id').references(() => media.id, { onDelete: 'set null' }),
+    imageId: integer('image_id').references(() => mediaTable.id, { onDelete: 'set null' }),
 
     rating: numeric('rating', {
       precision: 2,
@@ -53,4 +53,4 @@ export const recipe = pgTable(
   ],
 );
 
-export type Recipe = typeof recipe.$inferSelect;
+export type Recipe = typeof recipeTable.$inferSelect;
