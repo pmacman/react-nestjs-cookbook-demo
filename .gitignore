@@ -9,7 +9,9 @@ node_modules/
 dist/
 
 # Environment  
-.env*
+.env
+.env.*
+!.env.example
 
 # Logs
 logs/

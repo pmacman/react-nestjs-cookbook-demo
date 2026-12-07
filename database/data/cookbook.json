@@ -473,7 +473,7 @@
       "image": "https://cdn.dummyjson.com/recipe-images/14.webp",
       "rating": 4.7,
       "reviewCount": 98,
-      "mealType": ["Lunch", "Dinner", "Snacks"]
+      "mealType": ["Lunch", "Dinner", "Snack"]
     },
     {
       "id": 15,
@@ -1096,7 +1096,7 @@
       "difficulty": "Easy",
       "cuisine": "Mediterranean",
       "caloriesPerServing": 220,
-      "tags": ["Quinoa salad", "Mediterranean"],
+      "tags": ["Quinoa", "Mediterranean"],
       "image": "https://cdn.dummyjson.com/recipe-images/33.webp",
       "rating": 4.8,
       "reviewCount": 83,
@@ -1220,7 +1220,7 @@
       "difficulty": "Medium",
       "cuisine": "Thai",
       "caloriesPerServing": 420,
-      "tags": ["Shrimp curry", "Thai", "Main course"],
+      "tags": ["Shrimp", "Thai", "Main course"],
       "image": "https://cdn.dummyjson.com/recipe-images/37.webp",
       "rating": 4.9,
       "reviewCount": 85,
@@ -1442,7 +1442,7 @@
       "difficulty": "Easy",
       "cuisine": "Asian",
       "caloriesPerServing": 250,
-      "tags": ["Shrimp stir-fry", "Asian", "Quick"],
+      "tags": ["Stir-fry", "Asian", "Quick"],
       "image": "https://cdn.dummyjson.com/recipe-images/44.webp",
       "rating": 4.7,
       "reviewCount": 13,
