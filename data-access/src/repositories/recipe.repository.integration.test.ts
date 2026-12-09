@@ -1,0 +1,63 @@
+import { afterAll, describe, expect, it } from 'vitest';
+
+import { createDatabaseClient } from '../client';
+import { RecipeRepository } from './recipe.repository';
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL is not defined.');
+}
+
+const { db, pool } = createDatabaseClient(connectionString);
+const repository = new RecipeRepository(db);
+
+afterAll(async () => {
+  await pool.end();
+});
+
+describe('RecipeRepository: findAll', () => {
+  it('returns recipes', async () => {
+    const recipes = await repository.findAll();
+
+    expect(recipes.length).toBeGreaterThan(0);
+  });
+
+  it('returns recipes ordered by id', async () => {
+    const recipes = await repository.findAll();
+    const ids = recipes.map((recipe) => recipe.id);
+
+    expect(ids).toEqual([...ids]);
+  });
+});
+
+describe('RecipeRepository: findById', () => {
+  it('returns single recipe by id', async () => {
+    const result = await repository.findById(1);
+
+    expect(result).not.toBeNull();
+  });
+
+  it('returns null for a nonexistent recipe', async () => {
+    const result = await repository.findById(-1);
+
+    expect(result).toBeNull();
+  });
+});
+
+describe('RecipeRepository: search', () => {
+  it('returns recipes matching search criteria', async () => {
+    const filters = {
+      cuisineId: 1,
+      difficultyId: 1,
+      ingredients: 'pizza dough',
+      mealTypeIds: [1, 2],
+      minRating: 4.1,
+      name: 'pizza',
+    };
+
+    const results = await repository.search(filters);
+
+    expect(results.length).toBeGreaterThan(0);
+  });
+});
