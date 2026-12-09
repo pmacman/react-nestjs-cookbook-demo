@@ -60,4 +60,24 @@ describe('RecipeRepository: search', () => {
 
     expect(results.length).toBeGreaterThan(0);
   });
+
+  it('paginates filtered results and supports offset or limit independently', async () => {
+    const filters = { name: 'pizza' };
+    const results = await repository.search(filters);
+    expect(results.length).toBeGreaterThan(1);
+
+    expect(await repository.search({ ...filters, limit: 1 })).toEqual(results.slice(0, 1));
+    expect(await repository.search({ ...filters, offset: 1 })).toEqual(results.slice(1));
+    expect(await repository.search({ ...filters, offset: 1, limit: 1 })).toEqual(
+      results.slice(1, 2),
+    );
+    expect(await repository.search({ ...filters, offset: results.length })).toEqual([]);
+    expect(await repository.search({ ...filters, limit: 0 })).toEqual([]);
+  });
+
+  it('rejects invalid pagination values', async () => {
+    await expect(repository.search({ limit: -1 })).rejects.toThrow(RangeError);
+    await expect(repository.search({ offset: 1.5 })).rejects.toThrow(RangeError);
+    await expect(repository.search({ limit: Number.NaN })).rejects.toThrow(RangeError);
+  });
 });

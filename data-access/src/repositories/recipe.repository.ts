@@ -29,7 +29,7 @@ export class RecipeRepository {
   }
 
   async findById(id: number) {
-    const recipe = await this.db
+    const [recipe] = await this.db
       .select({
         id: recipeTable.id,
         name: recipeTable.name,
@@ -48,7 +48,8 @@ export class RecipeRepository {
       .from(recipeTable)
       .innerJoin(cuisineTable, eq(recipeTable.cuisineId, cuisineTable.id))
       .innerJoin(difficultyTable, eq(recipeTable.difficultyId, difficultyTable.id))
-      .where(eq(recipeTable.id, id));
+      .where(eq(recipeTable.id, id))
+      .limit(1);
 
     return recipe ?? null;
   }
@@ -64,6 +65,15 @@ export class RecipeRepository {
   // }
 
   async search(options: RecipeSearchOptions = {}) {
+    for (const [name, value] of [
+      ['offset', options.offset],
+      ['limit', options.limit],
+    ] as const) {
+      if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) {
+        throw new RangeError(`${name} must be a non-negative safe integer`);
+      }
+    }
+
     const filters: SQL[] = [];
 
     if (options.difficultyId !== undefined) {
@@ -108,7 +118,7 @@ export class RecipeRepository {
       `);
     }
 
-    return this.db
+    const query = this.db
       .select({
         id: recipeTable.id,
         name: recipeTable.name,
@@ -126,12 +136,17 @@ export class RecipeRepository {
       .innerJoin(cuisineTable, eq(recipeTable.cuisineId, cuisineTable.id))
       .innerJoin(difficultyTable, eq(recipeTable.difficultyId, difficultyTable.id))
       .where(and(...filters))
-      .orderBy(asc(recipeTable.name));
+      .orderBy(asc(recipeTable.name))
+      .$dynamic();
 
-    // return this.db
-    //   .select()
-    //   .from(recipeTable)
-    //   .where(and(...filters))
-    //   .orderBy(asc(recipeTable.name));
+    if (options.offset !== undefined) {
+      query.offset(options.offset);
+    }
+
+    if (options.limit !== undefined) {
+      query.limit(options.limit);
+    }
+
+    return query;
   }
 }
