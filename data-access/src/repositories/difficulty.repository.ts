@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { difficultyTable } from '../schema';
+import { difficultyTable } from '../models/schema';
 
 export class DifficultyRepository {
   constructor(private readonly db: Database) {}

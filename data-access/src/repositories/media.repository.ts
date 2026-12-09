@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { mediaTable } from '../schema';
+import { mediaTable } from '../models/schema';
 
 export class MediaRepository {
   constructor(private readonly db: Database) {}

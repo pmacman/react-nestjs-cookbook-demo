@@ -1,0 +1,77 @@
+import { RecipeRepository } from '@cookbook/data-access';
+import { Test, TestingModule } from '@nestjs/testing';
+import { RecipesService } from './recipes.service.js';
+
+describe('RecipesService', () => {
+  let service: RecipesService;
+  const repository = { findAll: vi.fn(), findById: vi.fn(), search: vi.fn() };
+  const recipe = {
+    id: 1,
+    name: 'Pizza',
+    prepTimeMinutes: 10,
+    cookTimeMinutes: 20,
+    servings: 2,
+    difficulty: 'Easy',
+    cuisine: 'Italian',
+    mealTypes: ['Dinner'],
+    caloriesPerServing: 500,
+    imageId: null,
+    rating: 4.5,
+    reviewCount: 3,
+  };
+
+  beforeEach(async () => {
+    vi.resetAllMocks();
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        RecipesService,
+        { provide: RecipeRepository, useValue: repository },
+      ],
+    }).compile();
+
+    service = module.get<RecipesService>(RecipesService);
+  });
+
+  it('returns recipes from the repository', async () => {
+    const recipes = [recipe];
+    repository.findAll.mockResolvedValue([{ ...recipe, internal: 'hidden' }]);
+
+    await expect(service.findAll()).resolves.toEqual(recipes);
+    expect(repository.findAll).toHaveBeenCalledOnce();
+  });
+
+  it('passes search options to the repository', async () => {
+    const options = { name: 'pizza', limit: 1 };
+    const recipes = [recipe];
+    repository.search.mockResolvedValue(recipes);
+
+    await expect(service.search(options)).resolves.toEqual(recipes);
+    expect(repository.search).toHaveBeenCalledWith(options);
+  });
+
+  it('returns recipe details without internal fields', async () => {
+    const detail = {
+      ...recipe,
+      ingredients: ['Cheese'],
+      instructions: ['Bake'],
+    };
+    repository.findById.mockResolvedValue({ ...detail, internal: 'hidden' });
+
+    await expect(service.findById(1)).resolves.toEqual(detail);
+    expect(repository.findById).toHaveBeenCalledWith(1);
+  });
+
+  it('throws when the recipe is not found', async () => {
+    repository.findById.mockResolvedValue(null);
+
+    await expect(service.findById(42)).rejects.toMatchObject({ status: 404 });
+    expect(repository.findById).toHaveBeenCalledWith(42);
+  });
+
+  it('propagates repository errors', async () => {
+    const error = new Error('Database unavailable');
+    repository.search.mockRejectedValue(error);
+
+    await expect(service.search({})).rejects.toBe(error);
+  });
+});

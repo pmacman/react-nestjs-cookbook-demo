@@ -1,3 +1,4 @@
+import { CuisineRepository, RecipeRepository } from '@cookbook/data-access';
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
@@ -10,7 +11,12 @@ describe('AppController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(CuisineRepository)
+      .useValue({ findAll: vi.fn() })
+      .overrideProvider(RecipeRepository)
+      .useValue({ findAll: vi.fn(), search: vi.fn() })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();

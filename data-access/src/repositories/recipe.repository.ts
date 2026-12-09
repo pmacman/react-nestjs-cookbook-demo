@@ -1,8 +1,14 @@
 import { and, asc, eq, exists, gte, ilike, inArray, sql, type SQL } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { cuisineTable, difficultyTable, recipeMealTypeTable, recipeTable } from '../schema';
-import { RecipeSearchOptions } from './recipe-search-options';
+import { RecipeSearchOptions } from '../models/recipe-search-options';
+import {
+  cuisineTable,
+  difficultyTable,
+  mealTypeTable,
+  recipeMealTypeTable,
+  recipeTable,
+} from '../models/schema';
 
 export class RecipeRepository {
   constructor(private readonly db: Database) {}
@@ -17,6 +23,14 @@ export class RecipeRepository {
         servings: recipeTable.servings,
         difficulty: difficultyTable.name,
         cuisine: cuisineTable.name,
+        mealTypes: sql<string[]>`ARRAY(
+          SELECT ${mealTypeTable.name}
+          FROM ${recipeMealTypeTable}
+          INNER JOIN ${mealTypeTable}
+            ON ${recipeMealTypeTable.mealTypeId} = ${mealTypeTable.id}
+          WHERE ${recipeMealTypeTable.recipeId} = ${recipeTable.id}
+          ORDER BY ${mealTypeTable.name}
+        )`,
         caloriesPerServing: recipeTable.caloriesPerServing,
         imageId: recipeTable.imageId,
         rating: recipeTable.rating,
@@ -38,6 +52,14 @@ export class RecipeRepository {
         servings: recipeTable.servings,
         difficulty: difficultyTable.name,
         cuisine: cuisineTable.name,
+        mealTypes: sql<string[]>`ARRAY(
+          SELECT ${mealTypeTable.name}
+          FROM ${recipeMealTypeTable}
+          INNER JOIN ${mealTypeTable}
+            ON ${recipeMealTypeTable.mealTypeId} = ${mealTypeTable.id}
+          WHERE ${recipeMealTypeTable.recipeId} = ${recipeTable.id}
+          ORDER BY ${mealTypeTable.name}
+        )`,
         caloriesPerServing: recipeTable.caloriesPerServing,
         imageId: recipeTable.imageId,
         rating: recipeTable.rating,
@@ -127,6 +149,14 @@ export class RecipeRepository {
         servings: recipeTable.servings,
         difficulty: difficultyTable.name,
         cuisine: cuisineTable.name,
+        mealTypes: sql<string[]>`ARRAY(
+          SELECT ${mealTypeTable.name}
+          FROM ${recipeMealTypeTable}
+          INNER JOIN ${mealTypeTable}
+            ON ${recipeMealTypeTable.mealTypeId} = ${mealTypeTable.id}
+          WHERE ${recipeMealTypeTable.recipeId} = ${recipeTable.id}
+          ORDER BY ${mealTypeTable.name}
+        )`,
         caloriesPerServing: recipeTable.caloriesPerServing,
         imageId: recipeTable.imageId,
         rating: recipeTable.rating,

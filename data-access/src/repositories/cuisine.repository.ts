@@ -1,16 +1,13 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { cuisineTable } from '../schema';
+import { cuisineTable } from '../models/schema';
 
 export class CuisineRepository {
   constructor(private readonly db: Database) {}
 
   async findAll() {
-    return this.db
-      .select()
-      .from(cuisineTable)
-      .orderBy(asc(cuisineTable.name));
+    return this.db.select().from(cuisineTable).orderBy(asc(cuisineTable.name));
   }
 
   async findById(id: number) {

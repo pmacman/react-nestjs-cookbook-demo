@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { tagTable } from '../schema';
+import { tagTable } from '../models/schema';
 
 export class TagRepository {
   constructor(private readonly db: Database) {}

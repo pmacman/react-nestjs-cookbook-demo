@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { mealTypeTable } from '../schema';
+import { mealTypeTable } from '../models/schema';
 
 export class MealTypeRepository {
   constructor(private readonly db: Database) {}

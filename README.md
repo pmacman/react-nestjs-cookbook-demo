@@ -14,6 +14,24 @@ The importer reads `data-access/data/cookbook.json` and requires exactly one num
 image per recipe in `data-access/data/images`: `1.webp` for the first recipe, `2.webp` for
 the second, and so on. It stores image bytes in the database.
 
+## API
+
+Run `npm run build -w data-access` before starting the API. `npm run dev:api` loads
+`data-access/.env` if present; alternatively, set `DATABASE_URL` in the process
+environment. The `GET /api/cuisines` endpoint returns all cuisines ordered by name.
+
+`GET /api/recipes` returns all recipes ordered by ID. `GET /api/recipes/search`
+accepts optional `difficultyId`, `cuisineId`, `mealTypeIds`, `minRating`, `name`,
+`ingredients`, `offset`, and `limit` query parameters and returns matches ordered by
+name. Repeat `mealTypeIds` for multiple IDs, for example
+`?mealTypeIds=1&mealTypeIds=2`. IDs must be safe integers, `minRating` a finite
+number, and `offset` and `limit` non-negative safe integers. Invalid values return 400.
+`GET /api/recipes/:id` returns a recipe with its ingredients and instructions;
+an invalid ID returns 400 and a missing recipe returns 404.
+
+API DTOs define the response fields independently of the database models. Recipe
+search query parameters are parsed and validated by the recipe search pipe.
+
 ## 📄 License
 
 MIT
