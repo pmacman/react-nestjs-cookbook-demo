@@ -1,5 +1,4 @@
 import { afterAll, describe, expect, it } from 'vitest';
-
 import { createDatabaseClient } from '../client';
 import { DifficultyRepository } from './difficulty.repository';
 

@@ -1,5 +1,5 @@
 {
-  "name": "@cookbook/database",
+  "name": "@cookbook/data-access",
   "version": "0.0.0",
   "private": true,
   "type": "commonjs",
