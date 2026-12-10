@@ -1,6 +1,6 @@
-import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
 import Recipe from '@/pages/RecipeDetail';
+import Recipes from '@/pages/Recipes';
 import { createBrowserRouter } from 'react-router-dom';
 import Root from './root';
 
@@ -12,7 +12,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        element: <Recipes />,
       },
       {
         path: 'recipe/:id',
