@@ -54,6 +54,8 @@ describe('RecipeRepository', () => {
         mealTypeIds: [1, 2],
         minRating: 4.1,
         name: 'pizza',
+        offset: 0,
+        limit: 10,
       };
 
       const results = await repository.search(filters);

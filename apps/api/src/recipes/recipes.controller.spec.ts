@@ -29,4 +29,11 @@ describe('RecipesController', () => {
     await expect(controller.findById(1)).resolves.toEqual(recipe);
     expect(service.findById).toHaveBeenCalledWith(1);
   });
+
+  it('returns search results from the service', async () => {
+    const recipes = [{ id: 1, name: 'Pizza', limit: 10 }];
+    service.search.mockResolvedValue(recipes);
+    await expect(controller.search({})).resolves.toEqual(recipes);
+    expect(service.search).toHaveBeenCalledWith({});
+  });
 });

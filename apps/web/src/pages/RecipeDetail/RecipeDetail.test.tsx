@@ -26,8 +26,23 @@ function renderRecipe() {
 }
 
 describe('Recipe Detail', () => {
-  it('loads the recipe for the path ID and displays it as JSON', async () => {
-    const recipe = { id: 42, name: 'Pasta' };
+  it('loads the recipe for the path ID and displays its details and image', async () => {
+    const recipe = {
+      id: 42,
+      name: 'Pasta',
+      prepTimeMinutes: 10,
+      cookTimeMinutes: 20,
+      servings: 2,
+      difficulty: 'Easy',
+      cuisine: 'Italian',
+      mealTypes: ['Dinner'],
+      caloriesPerServing: 450,
+      imageId: 7,
+      rating: 4.5,
+      reviewCount: 12,
+      ingredients: ['Pasta', 'Tomato sauce'],
+      instructions: ['Boil pasta', 'Add sauce'],
+    };
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockResolvedValue(new Response(JSON.stringify(recipe), { status: 200 }));
@@ -35,7 +50,13 @@ describe('Recipe Detail', () => {
 
     renderRecipe();
 
-    expect(await screen.findByText(/"name": "Pasta"/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Pasta' })).toBeVisible();
+    expect(screen.getByText('Tomato sauce')).toBeVisible();
+    expect(screen.getByText('Boil pasta')).toBeVisible();
+    expect(screen.getByRole('img', { name: 'Pasta' })).toHaveAttribute(
+      'src',
+      '/api/media/7/content',
+    );
     const [url, options] = fetchMock.mock.calls[0] ?? [];
     expect(url).toBe('/api/recipes/42');
     expect(options?.signal).toBeInstanceOf(AbortSignal);

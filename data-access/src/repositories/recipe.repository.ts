@@ -77,16 +77,6 @@ export class RecipeRepository {
     return recipe ?? null;
   }
 
-  // async findById(id: number) {
-  //   const [recipe] = await this.db
-  //     .select()
-  //     .from(recipeTable)
-  //     .where(eq(recipeTable.id, id))
-  //     .limit(1);
-
-  //   return recipe ?? null;
-  // }
-
   async search(options: RecipeSearchOptions = {}) {
     for (const [name, value] of [
       ['offset', options.offset],

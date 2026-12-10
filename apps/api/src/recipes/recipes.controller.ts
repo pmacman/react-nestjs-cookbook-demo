@@ -24,13 +24,21 @@ export class RecipesController {
     return this.recipesService.findAll();
   }
 
+  @Get('search')
+  search(
+    @Query() query: RecipeSearchOptions,
+    @Query('offset', new ParseIntPipe({ optional: true })) offset?: number,
+    @Query('limit', new ParseIntPipe({ optional: true })) limit?: number,
+  ): Promise<RecipeDto[]> {
+    return this.recipesService.search({
+      ...query,
+      offset: offset ?? 0,
+      limit: limit ?? 20,
+    });
+  }
+
   @Get(':id')
   findById(@Param('id', ParseIntPipe) id: number): Promise<RecipeDetailDto> {
     return this.recipesService.findById(id);
-  }
-
-  @Get('search')
-  search(@Query() query: RecipeSearchOptions): Promise<RecipeDto[]> {
-    return this.recipesService.search(query);
   }
 }
