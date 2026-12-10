@@ -1,3 +1,4 @@
+import { LookupDto } from '@cookbook/data-access/models';
 import { MealTypeRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MealTypesService } from './meal-types.service.js';
@@ -19,7 +20,7 @@ describe('MealTypesService', () => {
   });
 
   it('returns all meal types from the repository', async () => {
-    const mealTypes = [{ id: 1, name: 'Breakfast' }];
+    const mealTypes: LookupDto[] = [{ id: 1, name: 'Breakfast' }];
     mealTypeRepository.findAll.mockResolvedValue(mealTypes);
 
     await expect(service.findAll()).resolves.toEqual(mealTypes);

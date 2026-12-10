@@ -7,9 +7,10 @@ import { MealTypesModule } from './meal-types/meal-types.module.js';
 import { MediaModule } from './media/media.module.js';
 import { RecipesModule } from './recipes/recipes.module.js';
 import { TagsModule } from './tags/tags.module.js';
+import { LookupsModule } from './lookups/lookups.module.js';
 
 @Module({
-  imports: [CuisinesModule, DifficultiesModule, MealTypesModule, MediaModule, RecipesModule, TagsModule],
+  imports: [CuisinesModule, DifficultiesModule, MealTypesModule, MediaModule, RecipesModule, TagsModule, LookupsModule],
   controllers: [AppController],
   providers: [AppService],
 })

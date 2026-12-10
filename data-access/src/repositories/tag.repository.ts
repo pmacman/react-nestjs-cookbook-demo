@@ -1,20 +1,20 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { NamedItemDto } from '../models';
-import { tagTable } from '../models/schema';
+import { LookupDto } from '../models';
+import { tagTable } from '../schema';
 
 export class TagRepository {
   constructor(private readonly db: Database) {}
 
-  async findAll(): Promise<NamedItemDto[]> {
+  async findAll(): Promise<LookupDto[]> {
     return this.db
       .select({ id: tagTable.id, name: tagTable.name })
       .from(tagTable)
       .orderBy(asc(tagTable.name));
   }
 
-  async findById(id: number): Promise<NamedItemDto | null> {
+  async findById(id: number): Promise<LookupDto | null> {
     const [tag] = await this.db
       .select({ id: tagTable.id, name: tagTable.name })
       .from(tagTable)

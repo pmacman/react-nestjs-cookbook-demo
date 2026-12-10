@@ -1,3 +1,4 @@
+import { LookupDto } from '@cookbook/data-access/models';
 import { DifficultyRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DifficultiesService } from './difficulties.service.js';
@@ -19,7 +20,7 @@ describe('DifficultiesService', () => {
   });
 
   it('returns all difficulties from the repository', async () => {
-    const difficulties = [{ id: 1, name: 'Easy' }];
+    const difficulties: LookupDto[] = [{ id: 1, name: 'Easy' }];
     difficultyRepository.findAll.mockResolvedValue(difficulties);
 
     await expect(service.findAll()).resolves.toEqual(difficulties);

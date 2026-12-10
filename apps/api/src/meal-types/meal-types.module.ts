@@ -33,5 +33,6 @@ class ManagedMealTypeRepository
     MealTypesService,
     { provide: MealTypeRepository, useClass: ManagedMealTypeRepository },
   ],
+  exports: [MealTypeRepository],
 })
 export class MealTypesModule {}

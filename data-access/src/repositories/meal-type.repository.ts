@@ -1,20 +1,20 @@
 import { asc, eq } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import { NamedItemDto } from '../models';
-import { mealTypeTable } from '../models/schema';
+import { LookupDto } from '../models';
+import { mealTypeTable } from '../schema';
 
 export class MealTypeRepository {
   constructor(private readonly db: Database) {}
 
-  async findAll(): Promise<NamedItemDto[]> {
+  async findAll(): Promise<LookupDto[]> {
     return this.db
       .select({ id: mealTypeTable.id, name: mealTypeTable.name })
       .from(mealTypeTable)
       .orderBy(asc(mealTypeTable.name));
   }
 
-  async findById(id: number): Promise<NamedItemDto | null> {
+  async findById(id: number): Promise<LookupDto | null> {
     const [mealType] = await this.db
       .select({ id: mealTypeTable.id, name: mealTypeTable.name })
       .from(mealTypeTable)

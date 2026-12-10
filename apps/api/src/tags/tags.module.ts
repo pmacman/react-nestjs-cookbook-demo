@@ -33,5 +33,6 @@ class ManagedTagRepository
     TagsService,
     { provide: TagRepository, useClass: ManagedTagRepository },
   ],
+  exports: [TagRepository],
 })
 export class TagsModule {}

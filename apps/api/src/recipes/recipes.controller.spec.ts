@@ -1,4 +1,8 @@
-import { RecipeSearchOptions } from '@cookbook/data-access/models';
+import {
+  PagedResult,
+  RecipeDto,
+  RecipeSearchOptions,
+} from '@cookbook/data-access/models';
 import { Test, TestingModule } from '@nestjs/testing';
 import { RecipesController } from './recipes.controller.js';
 import { RecipesService } from './recipes.service.js';
@@ -25,7 +29,20 @@ describe('RecipesController', () => {
   });
 
   it('returns a recipe by id from the service', async () => {
-    const recipe = { id: 1, name: 'Pizza' };
+    const recipe: RecipeDto = {
+      id: 1,
+      name: 'Pizza',
+      prepTimeMinutes: 30,
+      cookTimeMinutes: 20,
+      servings: 4,
+      difficulty: 'Medium',
+      cuisine: 'Italian',
+      mealTypes: ['Dinner'],
+      caloriesPerServing: 500,
+      imageId: 1,
+      rating: 4.5,
+      reviewCount: 10,
+    };
     service.findById.mockResolvedValue(recipe);
     await expect(controller.findById(1)).resolves.toEqual(recipe);
     expect(service.findById).toHaveBeenCalledWith(1);
@@ -37,12 +54,24 @@ describe('RecipesController', () => {
       offset: 0,
       limit: 20,
     };
-    const result = {
-      count: 2,
-      page: 1,
+    const result: PagedResult<RecipeDto> = {
+      count: 1,
+      page: 0,
       results: [
-        { id: 1, name: 'Pizza' },
-        { id: 2, name: 'Pasta' },
+        {
+          id: 1,
+          name: 'Pizza',
+          prepTimeMinutes: 30,
+          cookTimeMinutes: 20,
+          servings: 4,
+          difficulty: 'Medium',
+          cuisine: 'Italian',
+          mealTypes: ['Dinner'],
+          caloriesPerServing: 500,
+          imageId: 1,
+          rating: 4.5,
+          reviewCount: 10,
+        },
       ],
       totalPages: 1,
       hasNext: false,

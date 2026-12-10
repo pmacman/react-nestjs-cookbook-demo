@@ -33,5 +33,6 @@ class ManagedCuisineRepository
     CuisinesService,
     { provide: CuisineRepository, useClass: ManagedCuisineRepository },
   ],
+  exports: [CuisineRepository],
 })
 export class CuisinesModule {}

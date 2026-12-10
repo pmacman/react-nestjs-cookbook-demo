@@ -33,5 +33,6 @@ class ManagedDifficultyRepository
     DifficultiesService,
     { provide: DifficultyRepository, useClass: ManagedDifficultyRepository },
   ],
+  exports: [DifficultyRepository],
 })
 export class DifficultiesModule {}

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import RecipeDetail from './RecipeDetail';
+import Recipe from './Recipe';
 
 afterEach(() => {
   cleanup();
@@ -18,14 +18,14 @@ function renderRecipe() {
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={['/recipe/42']}>
         <Routes>
-          <Route path="/recipe/:id" element={<RecipeDetail />} />
+          <Route path="/recipe/:id" element={<Recipe />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
   );
 }
 
-describe('Recipe Detail', () => {
+describe('Recipe', () => {
   it('loads the recipe for the path ID and displays its details and image', async () => {
     const recipe = {
       id: 42,

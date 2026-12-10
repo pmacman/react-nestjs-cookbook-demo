@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import Recipes from './Recipes';
+import RecipeSearch from './RecipeSearch';
 
 afterEach(() => {
   cleanup();
@@ -15,7 +15,7 @@ function renderRecipes() {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <Recipes />
+      <RecipeSearch />
     </QueryClientProvider>,
   );
 }

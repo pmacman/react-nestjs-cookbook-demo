@@ -1,3 +1,4 @@
+import { LookupDto } from '@cookbook/data-access/models';
 import { TagRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TagsService } from './tags.service.js';
@@ -19,7 +20,7 @@ describe('TagsService', () => {
   });
 
   it('returns all tags from the repository', async () => {
-    const tags = [{ id: 1, name: 'Vegan' }];
+    const tags: LookupDto[] = [{ id: 1, name: 'Vegan' }];
     tagRepository.findAll.mockResolvedValue(tags);
 
     await expect(service.findAll()).resolves.toEqual(tags);

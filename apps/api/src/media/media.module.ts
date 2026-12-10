@@ -33,5 +33,6 @@ class ManagedMediaRepository
     MediaService,
     { provide: MediaRepository, useClass: ManagedMediaRepository },
   ],
+  exports: [MediaRepository],
 })
 export class MediaModule {}

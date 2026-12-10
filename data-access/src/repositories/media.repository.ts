@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import type { Database } from '../client';
 import type { MediaContentDto, MediaDto } from '../models/media.dto.js';
-import { mediaTable } from '../models/schema';
+import { mediaTable } from '../schema';
 
 export class MediaRepository {
   constructor(private readonly db: Database) {}

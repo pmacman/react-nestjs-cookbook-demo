@@ -33,5 +33,6 @@ class ManagedRecipeRepository
     RecipesService,
     { provide: RecipeRepository, useClass: ManagedRecipeRepository },
   ],
+  exports: [RecipeRepository],
 })
 export class RecipesModule {}

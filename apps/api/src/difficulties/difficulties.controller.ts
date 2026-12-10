@@ -1,4 +1,4 @@
-import type { NamedItemDto } from '@cookbook/data-access/models';
+import type { LookupDto } from '@cookbook/data-access/models';
 import { Controller, Get, Inject } from '@nestjs/common';
 import { DifficultiesService } from './difficulties.service.js';
 
@@ -10,7 +10,7 @@ export class DifficultiesController {
   ) {}
 
   @Get()
-  findAll(): Promise<NamedItemDto[]> {
+  findAll(): Promise<LookupDto[]> {
     return this.difficultiesService.findAll();
   }
 }

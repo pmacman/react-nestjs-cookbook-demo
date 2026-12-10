@@ -1,4 +1,4 @@
-import type { NamedItemDto } from '@cookbook/data-access/models';
+import type { LookupDto } from '@cookbook/data-access/models';
 import { DifficultyRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable } from '@nestjs/common';
 
@@ -9,7 +9,7 @@ export class DifficultiesService {
     private readonly difficultyRepository: DifficultyRepository,
   ) {}
 
-  async findAll(): Promise<NamedItemDto[]> {
+  async findAll(): Promise<LookupDto[]> {
     return await this.difficultyRepository.findAll();
   }
 }

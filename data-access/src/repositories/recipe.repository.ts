@@ -10,7 +10,7 @@ import {
   mealTypeTable,
   recipeMealTypeTable,
   recipeTable,
-} from '../models/schema';
+} from '../schema';
 
 export class RecipeRepository {
   constructor(private readonly db: Database) {}

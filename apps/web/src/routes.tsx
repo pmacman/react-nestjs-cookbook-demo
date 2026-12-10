@@ -1,18 +1,18 @@
 import NotFound from '@/pages/NotFound';
-import Recipe from '@/pages/RecipeDetail';
-import Recipes from '@/pages/Recipes';
+import Recipe from '@/pages/Recipe';
+import RecipeSearch from '@/pages/RecipeSearch';
 import { createBrowserRouter } from 'react-router-dom';
-import Root from './root';
+import App from './App';
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Root />,
+    element: <App />,
     errorElement: <NotFound />,
     children: [
       {
         index: true,
-        element: <Recipes />,
+        element: <RecipeSearch />,
       },
       {
         path: 'recipe/:id',

@@ -1,7 +1,7 @@
 import type { PagedResult, RecipeDto } from '@cookbook/data-access/models';
 import { useQuery } from '@tanstack/react-query';
 
-function Recipes() {
+function RecipeSearch() {
   const {
     data: recipes,
     error,
@@ -30,4 +30,4 @@ function Recipes() {
   );
 }
 
-export default Recipes;
+export default RecipeSearch;

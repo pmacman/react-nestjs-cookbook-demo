@@ -1,7 +1,4 @@
-import {
-  toNamedItemDto,
-  type NamedItemDto,
-} from '@cookbook/data-access/models';
+import { type LookupDto } from '@cookbook/data-access/models';
 import { CuisineRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable } from '@nestjs/common';
 
@@ -12,7 +9,7 @@ export class CuisinesService {
     private readonly cuisineRepository: CuisineRepository,
   ) {}
 
-  async findAll(): Promise<NamedItemDto[]> {
-    return (await this.cuisineRepository.findAll()).map(toNamedItemDto);
+  async findAll(): Promise<LookupDto[]> {
+    return await this.cuisineRepository.findAll();
   }
 }

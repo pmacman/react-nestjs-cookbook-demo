@@ -1,4 +1,4 @@
-import type { NamedItemDto } from '@cookbook/data-access/models';
+import type { LookupDto } from '@cookbook/data-access/models';
 import { TagRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable } from '@nestjs/common';
 
@@ -9,7 +9,7 @@ export class TagsService {
     private readonly tagRepository: TagRepository,
   ) {}
 
-  async findAll(): Promise<NamedItemDto[]> {
+  async findAll(): Promise<LookupDto[]> {
     return await this.tagRepository.findAll();
   }
 }
