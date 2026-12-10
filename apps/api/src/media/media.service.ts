@@ -1,4 +1,4 @@
-import { MediaRepository } from '@cookbook/data-access';
+import { MediaRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()

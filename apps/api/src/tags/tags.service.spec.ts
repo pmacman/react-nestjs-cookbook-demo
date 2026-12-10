@@ -1,4 +1,4 @@
-import { TagRepository } from '@cookbook/data-access';
+import { TagRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TagsService } from './tags.service.js';
 

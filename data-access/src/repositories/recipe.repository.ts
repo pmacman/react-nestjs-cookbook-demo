@@ -2,6 +2,7 @@ import { and, asc, eq, exists, gte, ilike, inArray, sql, type SQL } from 'drizzl
 
 import type { Database } from '../client';
 import { RecipeSearchOptions } from '../models/recipe-search-options';
+import type { RecipeDetailDto, RecipeDto } from '../models/recipe.dto.js';
 import {
   cuisineTable,
   difficultyTable,
@@ -13,7 +14,7 @@ import {
 export class RecipeRepository {
   constructor(private readonly db: Database) {}
 
-  async findAll() {
+  async findAll(): Promise<RecipeDto[]> {
     return this.db
       .select({
         id: recipeTable.id,
@@ -42,7 +43,7 @@ export class RecipeRepository {
       .orderBy(asc(recipeTable.id));
   }
 
-  async findById(id: number) {
+  async findById(id: number): Promise<RecipeDetailDto | null> {
     const [recipe] = await this.db
       .select({
         id: recipeTable.id,

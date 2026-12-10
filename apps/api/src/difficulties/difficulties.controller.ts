@@ -1,5 +1,5 @@
+import type { NamedItemDto } from '@cookbook/data-access/models';
 import { Controller, Get, Inject } from '@nestjs/common';
-import type { NamedItemDto } from '../models/named-item.dto.js';
 import { DifficultiesService } from './difficulties.service.js';
 
 @Controller('difficulties')

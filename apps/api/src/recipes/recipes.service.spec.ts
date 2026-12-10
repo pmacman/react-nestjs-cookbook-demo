@@ -1,11 +1,15 @@
-import { RecipeRepository } from '@cookbook/data-access';
+import type {
+  RecipeDto,
+  RecipeSearchOptions,
+} from '@cookbook/data-access/models';
+import { RecipeRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { RecipesService } from './recipes.service.js';
 
 describe('RecipesService', () => {
   let service: RecipesService;
   const repository = { findAll: vi.fn(), findById: vi.fn(), search: vi.fn() };
-  const recipe = {
+  const recipe: RecipeDto = {
     id: 1,
     name: 'Pizza',
     prepTimeMinutes: 10,
@@ -34,14 +38,14 @@ describe('RecipesService', () => {
 
   it('returns recipes from the repository', async () => {
     const recipes = [recipe];
-    repository.findAll.mockResolvedValue([{ ...recipe, internal: 'hidden' }]);
+    repository.findAll.mockResolvedValue([{ ...recipe }]);
 
     await expect(service.findAll()).resolves.toEqual(recipes);
     expect(repository.findAll).toHaveBeenCalledOnce();
   });
 
   it('passes search options to the repository', async () => {
-    const options = { name: 'pizza', limit: 1 };
+    const options: RecipeSearchOptions = { name: 'pizza', limit: 1 };
     const recipes = [recipe];
     repository.search.mockResolvedValue(recipes);
 
@@ -55,7 +59,7 @@ describe('RecipesService', () => {
       ingredients: ['Cheese'],
       instructions: ['Bake'],
     };
-    repository.findById.mockResolvedValue({ ...detail, internal: 'hidden' });
+    repository.findById.mockResolvedValue({ ...detail });
 
     await expect(service.findById(1)).resolves.toEqual(detail);
     expect(repository.findById).toHaveBeenCalledWith(1);

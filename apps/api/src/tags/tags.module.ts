@@ -1,4 +1,7 @@
-import { createDatabaseClient, TagRepository } from '@cookbook/data-access';
+import {
+  createDatabaseClient,
+  TagRepository,
+} from '@cookbook/data-access/repositories';
 import { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
 import { TagsController } from './tags.controller.js';
 import { TagsService } from './tags.service.js';

@@ -1,4 +1,4 @@
-import { DifficultyRepository } from '@cookbook/data-access';
+import { DifficultyRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DifficultiesService } from './difficulties.service.js';
 

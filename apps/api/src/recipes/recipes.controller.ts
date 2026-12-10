@@ -1,4 +1,8 @@
-import type { RecipeSearchOptions } from '@cookbook/data-access';
+import type {
+  RecipeDetailDto,
+  RecipeDto,
+  RecipeSearchOptions,
+} from '@cookbook/data-access/models';
 import {
   Controller,
   Get,
@@ -7,8 +11,6 @@ import {
   ParseIntPipe,
   Query,
 } from '@nestjs/common';
-import { RecipeSearchPipe } from '../models/recipe-search.dto.js';
-import type { RecipeDetailDto, RecipeDto } from '../models/recipe.dto.js';
 import { RecipesService } from './recipes.service.js';
 
 @Controller('recipes')
@@ -28,9 +30,7 @@ export class RecipesController {
   }
 
   @Get('search')
-  search(
-    @Query(new RecipeSearchPipe()) query: RecipeSearchOptions,
-  ): Promise<RecipeDto[]> {
+  search(@Query() query: RecipeSearchOptions): Promise<RecipeDto[]> {
     return this.recipesService.search(query);
   }
 }

@@ -1,14 +1,12 @@
+import { RecipeRepository } from '@cookbook/data-access/repositories';
+
 import {
-  RecipeRepository,
-  type RecipeSearchOptions,
-} from '@cookbook/data-access';
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import {
-  toRecipeDetailDto,
-  toRecipeDto,
   type RecipeDetailDto,
   type RecipeDto,
-} from '../models/recipe.dto.js';
+  type RecipeSearchOptions,
+} from '@cookbook/data-access/models';
+
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class RecipesService {
@@ -18,7 +16,7 @@ export class RecipesService {
   ) {}
 
   async findAll(): Promise<RecipeDto[]> {
-    return (await this.recipeRepository.findAll()).map(toRecipeDto);
+    return await this.recipeRepository.findAll();
   }
 
   async findById(id: number): Promise<RecipeDetailDto> {
@@ -26,10 +24,10 @@ export class RecipesService {
     if (!recipe) {
       throw new NotFoundException(`Recipe with id ${id} not found`);
     }
-    return toRecipeDetailDto(recipe);
+    return recipe;
   }
 
   async search(options: RecipeSearchOptions): Promise<RecipeDto[]> {
-    return (await this.recipeRepository.search(options)).map(toRecipeDto);
+    return await this.recipeRepository.search(options);
   }
 }

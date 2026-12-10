@@ -1,6 +1,9 @@
-import { CuisineRepository } from '@cookbook/data-access';
+import {
+  toNamedItemDto,
+  type NamedItemDto,
+} from '@cookbook/data-access/models';
+import { CuisineRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable } from '@nestjs/common';
-import { toNamedItemDto, type NamedItemDto } from '../models/named-item.dto.js';
 
 @Injectable()
 export class CuisinesService {

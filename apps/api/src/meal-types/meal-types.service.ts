@@ -1,6 +1,6 @@
-import { MealTypeRepository } from '@cookbook/data-access';
+import type { NamedItemDto } from '@cookbook/data-access/models';
+import { MealTypeRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable } from '@nestjs/common';
-import { toNamedItemDto, type NamedItemDto } from '../models/named-item.dto.js';
 
 @Injectable()
 export class MealTypesService {
@@ -10,6 +10,6 @@ export class MealTypesService {
   ) {}
 
   async findAll(): Promise<NamedItemDto[]> {
-    return (await this.mealTypeRepository.findAll()).map(toNamedItemDto);
+    return await this.mealTypeRepository.findAll();
   }
 }

@@ -1,7 +1,7 @@
 import {
   createDatabaseClient,
   MealTypeRepository,
-} from '@cookbook/data-access';
+} from '@cookbook/data-access/repositories';
 import { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
 import { MealTypesController } from './meal-types.controller.js';
 import { MealTypesService } from './meal-types.service.js';

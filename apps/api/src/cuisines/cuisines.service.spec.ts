@@ -1,4 +1,4 @@
-import { CuisineRepository } from '@cookbook/data-access';
+import { CuisineRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CuisinesService } from './cuisines.service.js';
 

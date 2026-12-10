@@ -6,8 +6,8 @@ function Navigation() {
       <NavLink to="/" className="nav-link">
         Home
       </NavLink>
-      <NavLink to="/about" className="nav-link">
-        About
+      <NavLink to="/recipe" className="nav-link">
+        Recipe
       </NavLink>
     </nav>
   );

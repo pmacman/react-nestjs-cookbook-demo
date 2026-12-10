@@ -1,4 +1,4 @@
-import { MediaRepository } from '@cookbook/data-access';
+import { MediaRepository } from '@cookbook/data-access/repositories';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MediaService } from './media.service.js';
 

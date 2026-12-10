@@ -1,7 +1,7 @@
 import {
   createDatabaseClient,
   DifficultyRepository,
-} from '@cookbook/data-access';
+} from '@cookbook/data-access/repositories';
 import { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
 import { DifficultiesController } from './difficulties.controller.js';
 import { DifficultiesService } from './difficulties.service.js';
