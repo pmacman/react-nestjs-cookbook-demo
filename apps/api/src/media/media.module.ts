@@ -1,7 +1,5 @@
-import {
-  createDatabaseClient,
-  MediaRepository,
-} from '@cookbook/data-access/repositories';
+import { createDatabaseClient } from '@cookbook/data-access';
+import { MediaRepository } from '@cookbook/data-access/repositories';
 import { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
 import { MediaController } from './media.controller.js';
 import { MediaService } from './media.service.js';

@@ -1,4 +1,3 @@
-export * from '../client';
 export * from './cuisine.repository';
 export * from './difficulty.repository';
 export * from './meal-type.repository';

@@ -1,7 +1,7 @@
 import { and, asc, count, eq, exists, gte, ilike, inArray, sql, type SQL } from 'drizzle-orm';
 
 import type { Database } from '../client';
-import type { PaginatedResult } from '../models/paginated-result';
+import type { PagedResult } from '../models/paged-result';
 import { RecipeSearchOptions } from '../models/recipe-search-options';
 import type { RecipeDetailDto, RecipeDto } from '../models/recipe.dto.js';
 import {
@@ -78,7 +78,7 @@ export class RecipeRepository {
     return recipe ?? null;
   }
 
-  async search(options: RecipeSearchOptions = {}): Promise<PaginatedResult<RecipeDto>> {
+  async search(options: RecipeSearchOptions = {}): Promise<PagedResult<RecipeDto>> {
     for (const [name, value] of [
       ['offset', options.offset],
       ['limit', options.limit],

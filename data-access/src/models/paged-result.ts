@@ -1,4 +1,4 @@
-export interface PaginatedResult<T> {
+export interface PagedResult<T> {
   count: number;
   page: number;
   results: T[];

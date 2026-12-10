@@ -1,12 +1,10 @@
-import { RecipeRepository } from '@cookbook/data-access/repositories';
-
 import {
-  type PaginatedResult,
+  type PagedResult,
   type RecipeDetailDto,
   type RecipeDto,
   type RecipeSearchOptions,
 } from '@cookbook/data-access/models';
-
+import { RecipeRepository } from '@cookbook/data-access/repositories';
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
@@ -28,9 +26,7 @@ export class RecipesService {
     return recipe;
   }
 
-  async search(
-    options: RecipeSearchOptions,
-  ): Promise<PaginatedResult<RecipeDto>> {
+  async search(options: RecipeSearchOptions): Promise<PagedResult<RecipeDto>> {
     return await this.recipeRepository.search(options);
   }
 }

@@ -1,7 +1,5 @@
-import { CuisineRepository } from '@cookbook/data-access/repositories';
-
 import { createDatabaseClient } from '@cookbook/data-access';
-
+import { CuisineRepository } from '@cookbook/data-access/repositories';
 import { Injectable, Module, OnApplicationShutdown } from '@nestjs/common';
 import { CuisinesController } from './cuisines.controller.js';
 import { CuisinesService } from './cuisines.service.js';

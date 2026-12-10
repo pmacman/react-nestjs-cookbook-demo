@@ -1,4 +1,4 @@
-import type { PaginatedResult, RecipeDto } from '@cookbook/data-access/models';
+import type { PagedResult, RecipeDto } from '@cookbook/data-access/models';
 import { useQuery } from '@tanstack/react-query';
 
 function Recipes() {
@@ -15,7 +15,7 @@ function Recipes() {
         throw new Error(`Failed to load recipes: ${response.status}`);
       }
 
-      const page = (await response.json()) as PaginatedResult<RecipeDto>;
+      const page = (await response.json()) as PagedResult<RecipeDto>;
       return page.results;
     },
   });
