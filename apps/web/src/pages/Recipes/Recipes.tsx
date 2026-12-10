@@ -8,9 +8,9 @@ function Recipes() {
     error,
     isPending,
   } = useQuery({
-    queryKey: ['recipes', 'search', { limit: 20 }],
+    queryKey: ['recipes', 'search', { limit: 10 }],
     queryFn: async ({ signal }): Promise<RecipeDto[]> => {
-      const response = await fetch('/api/recipes/search?limit=20', { signal });
+      const response = await fetch('/api/recipes/search?limit=10', { signal });
 
       if (!response.ok) {
         throw new Error(`Failed to load recipes: ${response.status}`);

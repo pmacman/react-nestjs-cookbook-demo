@@ -1,3 +1,4 @@
+import { RecipeSearchOptions } from '@cookbook/data-access/models';
 import { Test, TestingModule } from '@nestjs/testing';
 import { RecipesController } from './recipes.controller.js';
 import { RecipesService } from './recipes.service.js';
@@ -31,9 +32,17 @@ describe('RecipesController', () => {
   });
 
   it('returns search results from the service', async () => {
-    const recipes = [{ id: 1, name: 'Pizza', limit: 10 }];
+    const options: RecipeSearchOptions = {
+      name: 'Pizza',
+      offset: 0,
+      limit: 20,
+    };
+    const recipes = [
+      { id: 1, name: 'Pizza' },
+      { id: 2, name: 'Pasta' },
+    ];
     service.search.mockResolvedValue(recipes);
-    await expect(controller.search({})).resolves.toEqual(recipes);
-    expect(service.search).toHaveBeenCalledWith({});
+    await expect(controller.search(options)).resolves.toEqual(recipes);
+    expect(service.search).toHaveBeenCalledWith(options);
   });
 });
