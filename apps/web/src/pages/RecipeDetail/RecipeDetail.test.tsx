@@ -1,8 +1,8 @@
-import { cleanup, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import Recipe from './Recipe';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import RecipeDetail from './RecipeDetail';
 
 afterEach(() => {
   cleanup();
@@ -18,14 +18,14 @@ function renderRecipe() {
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={['/recipe/42']}>
         <Routes>
-          <Route path="/recipe/:id" element={<Recipe />} />
+          <Route path="/recipe/:id" element={<RecipeDetail />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
   );
 }
 
-describe('Recipe', () => {
+describe('Recipe Detail', () => {
   it('loads the recipe for the path ID and displays it as JSON', async () => {
     const recipe = { id: 42, name: 'Pasta' };
     const fetchMock = vi

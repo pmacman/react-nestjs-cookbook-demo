@@ -4,7 +4,7 @@ import type { RecipeDetailDto } from '@cookbook/data-access/models';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 
-function Recipe() {
+function RecipeDetail() {
   const { id } = useParams();
   const {
     data: recipe,
@@ -41,4 +41,4 @@ function Recipe() {
   );
 }
 
-export default Recipe;
+export default RecipeDetail;

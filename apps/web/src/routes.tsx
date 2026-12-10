@@ -1,6 +1,6 @@
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
-import Recipe from '@/pages/Recipe';
+import Recipe from '@/pages/RecipeDetail';
 import { createBrowserRouter } from 'react-router-dom';
 import Root from './root';
 
