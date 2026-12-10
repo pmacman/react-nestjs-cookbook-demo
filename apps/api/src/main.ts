@@ -8,5 +8,6 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   await app.listen(process.env.PORT ?? 3000);
+  console.log(await app.getUrl());
 }
 await bootstrap();

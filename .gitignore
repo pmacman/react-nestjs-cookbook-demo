@@ -8,6 +8,9 @@ node_modules/
 # Build
 dist/
 
+# TypeScript build cache
+*.tsbuildinfo
+
 # Environment  
 .env
 .env.*

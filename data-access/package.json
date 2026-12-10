@@ -6,8 +6,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
+    "dev": "tsc -b --watch --preserveWatchOutput",
     "build": "tsc -p tsconfig.app.json",
-    "dev": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:import": "tsc -p tsconfig.app.json && node dist/import.js",
