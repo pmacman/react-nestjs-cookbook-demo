@@ -21,7 +21,7 @@ function renderRecipes() {
 }
 
 describe('Recipes', () => {
-  it('loads the first 20 search results and displays them as JSON', async () => {
+  it('loads the first 10 search results and displays them as JSON', async () => {
     const recipes = [
       { id: 1, name: 'Pasta' },
       { id: 2, name: 'Soup' },
@@ -40,7 +40,7 @@ describe('Recipes', () => {
       }),
     ).toBeVisible();
     const [url, options] = fetchMock.mock.calls[0] ?? [];
-    expect(url).toBe('/api/recipes/search?limit=20');
+    expect(url).toBe('/api/recipes/search?limit=10');
     expect(options?.signal).toBeInstanceOf(AbortSignal);
   });
 

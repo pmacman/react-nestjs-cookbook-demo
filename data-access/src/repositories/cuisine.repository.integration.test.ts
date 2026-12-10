@@ -20,6 +20,13 @@ describe('CuisineRepository', () => {
     const cuisines = await repository.findAll();
 
     expect(cuisines.length).toBeGreaterThan(0);
+    expect(Object.keys(cuisines[0]!).sort()).toEqual(['id', 'name']);
+  });
+
+  it('returns a cuisine by id', async () => {
+    const [cuisine] = await repository.findAll();
+
+    await expect(repository.findById(cuisine!.id)).resolves.toEqual(cuisine);
   });
 
   it('returns cuisines ordered by name', async () => {

@@ -1,12 +1,12 @@
 import { eq } from 'drizzle-orm';
-
 import type { Database } from '../client';
+import type { MediaContentDto, MediaDto } from '../models/media.dto.js';
 import { mediaTable } from '../models/schema';
 
 export class MediaRepository {
   constructor(private readonly db: Database) {}
 
-  async findMetadataById(id: number) {
+  async findMetadataById(id: number): Promise<MediaDto | null> {
     const [media] = await this.db
       .select({
         id: mediaTable.id,
@@ -23,7 +23,7 @@ export class MediaRepository {
     return media ?? null;
   }
 
-  async findContentById(id: number) {
+  async findContentById(id: number): Promise<MediaContentDto | null> {
     const [media] = await this.db
       .select({
         data: mediaTable.data,

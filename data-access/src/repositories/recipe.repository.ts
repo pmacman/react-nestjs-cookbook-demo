@@ -77,7 +77,7 @@ export class RecipeRepository {
     return recipe ?? null;
   }
 
-  async search(options: RecipeSearchOptions = {}) {
+  async search(options: RecipeSearchOptions = {}): Promise<RecipeDto[]> {
     for (const [name, value] of [
       ['offset', options.offset],
       ['limit', options.limit],
