@@ -1,4 +1,5 @@
 import type {
+  PaginatedResult,
   RecipeDetailDto,
   RecipeDto,
   RecipeSearchOptions,
@@ -29,7 +30,7 @@ export class RecipesController {
     @Query() query: RecipeSearchOptions,
     @Query('offset', new ParseIntPipe({ optional: true })) offset?: number,
     @Query('limit', new ParseIntPipe({ optional: true })) limit?: number,
-  ): Promise<RecipeDto[]> {
+  ): Promise<PaginatedResult<RecipeDto>> {
     return this.recipesService.search({
       ...query,
       offset: offset ?? 0,

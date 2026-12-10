@@ -1,4 +1,4 @@
-import { RecipeRepository } from '@cookbook/data-access';
+import { RecipeRepository } from '@cookbook/data-access/repositories';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -78,15 +78,22 @@ describe('Recipes (e2e)', () => {
   });
 
   it('parses all search options and returns matching recipes', async () => {
-    const recipes = [recipe];
-    repository.search.mockResolvedValue([{ ...recipe, internal: 'hidden' }]);
+    const result = {
+      count: 1,
+      page: 1,
+      results: [recipe],
+      totalPages: 1,
+      hasNext: false,
+      hasPrevious: false,
+    };
+    repository.search.mockResolvedValue(result);
 
     await request(app.getHttpServer())
       .get(
         '/api/recipes/search?difficultyId=1&cuisineId=2&mealTypeIds=3&mealTypeIds=4&minRating=4.5&name=pizza&ingredients=cheese&offset=0&limit=1',
       )
       .expect(200)
-      .expect(recipes);
+      .expect(result);
     expect(repository.search).toHaveBeenCalledWith({
       difficultyId: 1,
       cuisineId: 2,
@@ -100,12 +107,20 @@ describe('Recipes (e2e)', () => {
   });
 
   it('supports a single meal type and a zero limit', async () => {
-    repository.search.mockResolvedValue([]);
+    const result = {
+      count: 1,
+      page: 1,
+      results: [],
+      totalPages: 1,
+      hasNext: false,
+      hasPrevious: false,
+    };
+    repository.search.mockResolvedValue(result);
 
     await request(app.getHttpServer())
       .get('/api/recipes/search?mealTypeIds=3&limit=0')
       .expect(200)
-      .expect([]);
+      .expect(result);
     expect(repository.search).toHaveBeenCalledWith(
       expect.objectContaining({
         mealTypeIds: [3],
@@ -115,12 +130,20 @@ describe('Recipes (e2e)', () => {
   });
 
   it('supports searches without filters', async () => {
-    repository.search.mockResolvedValue([]);
+    const result = {
+      count: 1,
+      page: 1,
+      results: [recipe],
+      totalPages: 1,
+      hasNext: false,
+      hasPrevious: false,
+    };
+    repository.search.mockResolvedValue(result);
     await request(app.getHttpServer())
       .get('/api/recipes/search')
       .expect(200)
-      .expect([]);
-    expect(repository.search).toHaveBeenCalledOnce();
+      .expect(result);
+    expect(repository.search).toHaveBeenCalledWith({ offset: 0, limit: 20 });
   });
 
   it.each([

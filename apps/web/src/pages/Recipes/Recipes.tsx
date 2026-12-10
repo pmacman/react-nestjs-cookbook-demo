@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-import type { RecipeDto } from '@cookbook/data-access/models';
+import type { PaginatedResult, RecipeDto } from '@cookbook/data-access/models';
 import { useQuery } from '@tanstack/react-query';
 
 function Recipes() {
@@ -16,7 +15,8 @@ function Recipes() {
         throw new Error(`Failed to load recipes: ${response.status}`);
       }
 
-      return response.json();
+      const page = (await response.json()) as PaginatedResult<RecipeDto>;
+      return page.results;
     },
   });
 

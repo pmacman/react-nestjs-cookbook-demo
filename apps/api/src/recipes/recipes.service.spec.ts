@@ -46,10 +46,17 @@ describe('RecipesService', () => {
 
   it('passes search options to the repository', async () => {
     const options: RecipeSearchOptions = { name: 'pizza', limit: 1 };
-    const recipes = [recipe];
-    repository.search.mockResolvedValue(recipes);
+    const result = {
+      count: 1,
+      page: 1,
+      results: [recipe],
+      totalPages: 1,
+      hasNext: false,
+      hasPrevious: false,
+    };
+    repository.search.mockResolvedValue(result);
 
-    await expect(service.search(options)).resolves.toEqual(recipes);
+    await expect(service.search(options)).resolves.toEqual(result);
     expect(repository.search).toHaveBeenCalledWith(options);
   });
 

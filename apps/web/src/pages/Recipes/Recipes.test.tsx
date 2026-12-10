@@ -26,9 +26,19 @@ describe('Recipes', () => {
       { id: 1, name: 'Pasta' },
       { id: 2, name: 'Soup' },
     ];
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValue(new Response(JSON.stringify(recipes), { status: 200 }));
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          count: 2,
+          page: 1,
+          results: recipes,
+          totalPages: 1,
+          hasNext: false,
+          hasPrevious: false,
+        }),
+        { status: 200 },
+      ),
+    );
     vi.stubGlobal('fetch', fetchMock);
 
     renderRecipes();

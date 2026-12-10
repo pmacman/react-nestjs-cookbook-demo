@@ -37,12 +37,19 @@ describe('RecipesController', () => {
       offset: 0,
       limit: 20,
     };
-    const recipes = [
-      { id: 1, name: 'Pizza' },
-      { id: 2, name: 'Pasta' },
-    ];
-    service.search.mockResolvedValue(recipes);
-    await expect(controller.search(options)).resolves.toEqual(recipes);
+    const result = {
+      count: 2,
+      page: 1,
+      results: [
+        { id: 1, name: 'Pizza' },
+        { id: 2, name: 'Pasta' },
+      ],
+      totalPages: 1,
+      hasNext: false,
+      hasPrevious: false,
+    };
+    service.search.mockResolvedValue(result);
+    await expect(controller.search(options)).resolves.toEqual(result);
     expect(service.search).toHaveBeenCalledWith(options);
   });
 });

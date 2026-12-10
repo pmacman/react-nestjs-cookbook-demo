@@ -1,6 +1,7 @@
-import { and, asc, eq, exists, gte, ilike, inArray, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, eq, exists, gte, ilike, inArray, sql, type SQL } from 'drizzle-orm';
 
 import type { Database } from '../client';
+import type { PaginatedResult } from '../models/paginated-result';
 import { RecipeSearchOptions } from '../models/recipe-search-options';
 import type { RecipeDetailDto, RecipeDto } from '../models/recipe.dto.js';
 import {
@@ -77,7 +78,7 @@ export class RecipeRepository {
     return recipe ?? null;
   }
 
-  async search(options: RecipeSearchOptions = {}): Promise<RecipeDto[]> {
+  async search(options: RecipeSearchOptions = {}): Promise<PaginatedResult<RecipeDto>> {
     for (const [name, value] of [
       ['offset', options.offset],
       ['limit', options.limit],
@@ -131,6 +132,7 @@ export class RecipeRepository {
       `);
     }
 
+    const where = and(...filters);
     const query = this.db
       .select({
         id: recipeTable.id,
@@ -156,7 +158,7 @@ export class RecipeRepository {
       .from(recipeTable)
       .innerJoin(cuisineTable, eq(recipeTable.cuisineId, cuisineTable.id))
       .innerJoin(difficultyTable, eq(recipeTable.difficultyId, difficultyTable.id))
-      .where(and(...filters))
+      .where(where)
       .orderBy(asc(recipeTable.name))
       .$dynamic();
 
@@ -168,6 +170,30 @@ export class RecipeRepository {
       query.limit(options.limit);
     }
 
-    return query;
+    const [results, counts] = await Promise.all([
+      query,
+      this.db
+        .select({ total: count() })
+        .from(recipeTable)
+        .innerJoin(cuisineTable, eq(recipeTable.cuisineId, cuisineTable.id))
+        .innerJoin(difficultyTable, eq(recipeTable.difficultyId, difficultyTable.id))
+        .where(where),
+    ]);
+    const countResult = counts[0];
+    if (!countResult) {
+      throw new Error('Recipe count query returned no rows');
+    }
+    const total = countResult.total;
+    const offset = options.offset ?? 0;
+    const limit = options.limit;
+
+    return {
+      count: total,
+      page: limit ? Math.floor(offset / limit) + 1 : 1,
+      results,
+      totalPages: limit ? Math.max(1, Math.ceil(total / limit)) : 1,
+      hasNext: limit !== 0 && offset + results.length < total,
+      hasPrevious: offset > 0,
+    };
   }
 }

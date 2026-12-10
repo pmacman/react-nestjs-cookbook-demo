@@ -60,21 +60,74 @@ describe('RecipeRepository', () => {
 
       const results = await repository.search(filters);
 
-      expect(results.length).toBeGreaterThan(0);
+      expect(results.count).toBeGreaterThan(0);
+      expect(results.results.length).toBeGreaterThan(0);
     });
 
     it('paginates filtered results and supports offset or limit independently', async () => {
       const filters = { name: 'pizza' };
-      const results = await repository.search(filters);
+      const { count, results } = await repository.search(filters);
       expect(results.length).toBeGreaterThan(1);
+      expect(count).toBe(results.length);
+      expect(await repository.search({ ...filters, limit: 1 })).toEqual({
+        count,
+        page: 1,
+        results: results.slice(0, 1),
+        totalPages: count,
+        hasNext: true,
+        hasPrevious: false,
+      });
+      expect(await repository.search({ ...filters, offset: 1 })).toEqual({
+        count,
+        page: 1,
+        results: results.slice(1),
+        totalPages: 1,
+        hasNext: false,
+        hasPrevious: true,
+      });
+      expect(await repository.search({ ...filters, offset: 1, limit: 1 })).toEqual({
+        count,
+        page: 2,
+        results: results.slice(1, 2),
+        totalPages: count,
+        hasNext: count > 2,
+        hasPrevious: true,
+      });
+      expect(await repository.search({ ...filters, offset: 1, limit: 2 })).toEqual({
+        count,
+        page: 1,
+        results: results.slice(1, 3),
+        totalPages: Math.ceil(count / 2),
+        hasNext: count > 3,
+        hasPrevious: true,
+      });
+      expect(await repository.search({ ...filters, offset: count, limit: 1 })).toEqual({
+        count,
+        page: count + 1,
+        results: [],
+        totalPages: count,
+        hasNext: false,
+        hasPrevious: true,
+      });
+      expect(await repository.search({ ...filters, limit: 0 })).toEqual({
+        count,
+        page: 1,
+        results: [],
+        totalPages: 1,
+        hasNext: false,
+        hasPrevious: false,
+      });
+    });
 
-      expect(await repository.search({ ...filters, limit: 1 })).toEqual(results.slice(0, 1));
-      expect(await repository.search({ ...filters, offset: 1 })).toEqual(results.slice(1));
-      expect(await repository.search({ ...filters, offset: 1, limit: 1 })).toEqual(
-        results.slice(1, 2),
-      );
-      expect(await repository.search({ ...filters, offset: results.length })).toEqual([]);
-      expect(await repository.search({ ...filters, limit: 0 })).toEqual([]);
+    it('reports at least one page when no recipes match', async () => {
+      expect(await repository.search({ name: 'no-such-recipe-!@#', limit: 10 })).toEqual({
+        count: 0,
+        page: 1,
+        results: [],
+        totalPages: 1,
+        hasNext: false,
+        hasPrevious: false,
+      });
     });
 
     it('rejects invalid pagination values', async () => {

@@ -26,6 +26,12 @@ accepts optional `difficultyId`, `cuisineId`, `mealTypeIds`, `minRating`, `name`
 name. Repeat `mealTypeIds` for multiple IDs, for example
 `?mealTypeIds=1&mealTypeIds=2`. IDs must be safe integers, `minRating` a finite
 number, and `offset` and `limit` non-negative safe integers. Invalid values return 400.
+Search returns `count` (all matching recipes), `page` (one-based), `results`,
+`totalPages`, `hasNext`, and `hasPrevious`. The API defaults to offset 0 and limit 20.
+For a positive limit, page is `floor(offset / limit) + 1` and total pages is
+`max(1, ceil(count / limit))`. A zero limit returns no results, page 1, one total
+page, and no next page. `hasPrevious` indicates an offset greater than zero.
+Repository searches without a limit return all remaining matches and report one page.
 `GET /api/recipes/:id` returns a recipe with its ingredients and instructions;
 an invalid ID returns 400 and a missing recipe returns 404.
 

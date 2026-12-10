@@ -1,6 +1,7 @@
 import { RecipeRepository } from '@cookbook/data-access/repositories';
 
 import {
+  type PaginatedResult,
   type RecipeDetailDto,
   type RecipeDto,
   type RecipeSearchOptions,
@@ -27,7 +28,9 @@ export class RecipesService {
     return recipe;
   }
 
-  async search(options: RecipeSearchOptions): Promise<RecipeDto[]> {
+  async search(
+    options: RecipeSearchOptions,
+  ): Promise<PaginatedResult<RecipeDto>> {
     return await this.recipeRepository.search(options);
   }
 }
