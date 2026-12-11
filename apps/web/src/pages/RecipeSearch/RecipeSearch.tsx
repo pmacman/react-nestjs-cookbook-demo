@@ -31,41 +31,64 @@ function RecipeSearch() {
   function handleSearch(values: SearchFormValues) {
     const params = new URLSearchParams();
 
-    if (values.cuisineId !== null) {
+    if (values.cuisineId === null) {
+      params.delete('cuisineId');
+    } else {
       params.set('cuisineId', String(values.cuisineId));
     }
 
-    if (values.difficultyId !== null) {
+    if (values.cuisineId === null) {
+      params.delete('cuisineId');
+    } else {
+      params.set('cuisineId', String(values.cuisineId));
+    }
+
+    if (values.difficultyId === null) {
+      params.delete('difficultyId');
+    } else {
       params.set('difficultyId', String(values.difficultyId));
     }
 
-    if (values.minRating !== null) {
+    if (values.minRating === null) {
+      params.delete('minRating');
+    } else {
       params.set('minRating', String(values.minRating));
     }
 
-    if (values.name.trim()) {
+    if (values.name.trim() === '') {
+      params.delete('name');
+    } else {
       params.set('name', values.name.trim());
     }
 
-    if (values.ingredients.trim()) {
+    if (values.ingredients.trim() === '') {
+      params.delete('ingredients');
+    } else {
       params.set('ingredients', values.ingredients.trim());
     }
 
-    for (const id of values.mealTypeIds) {
-      params.append('mealTypeIds', String(id));
+    if (values.mealTypeIds.length === 0) {
+      params.delete('mealTypeIds');
+    } else {
+      for (const id of values.mealTypeIds) {
+        params.append('mealTypeIds', String(id));
+      }
     }
-
-    console.log(params);
 
     setSearchParams(params);
   }
 
+  const requestParams = new URLSearchParams(searchParams);
+  requestParams.delete('page');
+  requestParams.set('limit', String(PAGE_SIZE));
+  requestParams.set('offset', String((page - 1) * PAGE_SIZE));
+  const queryString = requestParams.toString();
+
   const { data, error, isPending, isPlaceholderData } = useQuery({
-    queryKey: ['recipes', 'search', { limit: PAGE_SIZE, page }],
+    queryKey: ['recipes', 'search', queryString],
     placeholderData: keepPreviousData,
     queryFn: async ({ signal }): Promise<PagedResult<RecipeDto>> => {
-      const offset = (page - 1) * PAGE_SIZE;
-      const response = await fetch(`/api/recipes/search?limit=${PAGE_SIZE}&offset=${offset}`, {
+      const response = await fetch(`/api/recipes/search?${queryString}`, {
         signal,
       });
 
@@ -79,14 +102,14 @@ function RecipeSearch() {
 
   return (
     <>
+      <RecipeFilters onSubmit={handleSearch} />
+
       {isPending && <CircularProgress />}
 
       {error && <Alert severity="error">{error.message}</Alert>}
 
       {data && (
         <>
-          <RecipeFilters onSubmit={handleSearch} />
-
           <RecipeSearchResults recipes={data.results} />
 
           {data.totalPages > 1 && (

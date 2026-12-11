@@ -10,19 +10,38 @@ import {
 } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useSearchParams } from 'react-router-dom';
 import type { SearchFormValues } from '../../models/search-form-values';
-
-// Maps each form field to its React Hook Form validation rules.
-// type ValidationRules<T extends FieldValues> = Partial<{
-//   [K in Path<T>]: RegisterOptions<T, K>;
-// }>;
 
 interface RecipeFiltersProps {
   onSubmit: (values: SearchFormValues) => void;
 }
 
+function getSearchFormValues(searchParams: URLSearchParams): SearchFormValues {
+  const getId = (name: string): number | null => {
+    const value = searchParams.get(name);
+    if (value === null || value.trim() === '') return null;
+    const id = Number(value);
+    return Number.isSafeInteger(id) ? id : null;
+  };
+
+  const parsedRating = getId('minRating');
+  const minRating = ([1, 2, 3, 4, 5] as const).find((rating) => rating === parsedRating) ?? null;
+
+  return {
+    cuisineId: getId('cuisineId'),
+    difficultyId: getId('difficultyId'),
+    ingredients: searchParams.get('ingredients') ?? '',
+    mealTypeIds: searchParams.getAll('mealTypeIds').map(Number).filter(Number.isSafeInteger),
+    minRating,
+    name: searchParams.get('name') ?? '',
+  };
+}
+
 function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
+  const [searchParams] = useSearchParams();
   const {
     control,
     register,
@@ -30,24 +49,14 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
     reset,
     formState: { errors },
   } = useForm<SearchFormValues>({
-    defaultValues: {
-      cuisineId: null,
-      difficultyId: null,
-      ingredients: '',
-      mealTypeIds: [],
-      minRating: null,
-      name: '',
-    },
+    defaultValues: getSearchFormValues(searchParams),
   });
 
-  // Optionally extract validation rules to a separate file (e.g., contactForm.validation.ts)
-  // const validationRules = {
-  //   recipeName: {
-  //     required: 'Recipe name is required',
-  //   },
-  // } satisfies ValidationRules<SearchFormValues>;
+  useEffect(() => {
+    reset(getSearchFormValues(searchParams));
+  }, [reset, searchParams]);
 
-  const { data, error, isPending } = useQuery({
+  const { data } = useQuery({
     queryKey: ['recipes', 'lookups'],
     staleTime: 1000 * 60 * 60, // 1 hour
     queryFn: async ({ signal }): Promise<RecipeLookupDto> => {
@@ -65,9 +74,17 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
 
   const cuisines = [{ id: null, name: 'Any cuisine' }, ...(data?.cuisines ?? [])];
 
-  // const onSubmit: SubmitHandler<SearchFormValues> = (data) => {
-  //   console.log('Submitted form data:', data);
-  // };
+  const handleReset = () => {
+    reset();
+    onSubmit({
+      cuisineId: null,
+      difficultyId: null,
+      ingredients: '',
+      mealTypeIds: [],
+      minRating: null,
+      name: '',
+    });
+  };
 
   return (
     <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} className="form-layout">
@@ -171,8 +188,6 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
         />
       </div>
 
-      {/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
-
       <div>
         <Button type="submit" variant="contained" color="primary">
           Search
@@ -180,7 +195,7 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
       </div>
 
       <div>
-        <Button type="button" variant="contained" color="secondary" onClick={() => reset()}>
+        <Button type="button" variant="contained" color="secondary" onClick={handleReset}>
           Reset
         </Button>
       </div>
