@@ -1,5 +1,6 @@
 import type { PagedResult, RecipeDto } from '@cookbook/data-access/models';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 
 function RecipeSearch() {
   const {
@@ -25,7 +26,50 @@ function RecipeSearch() {
       <h1>Recipes</h1>
       {isPending && <p>Loading recipes...</p>}
       {error && <p role="alert">{error.message}</p>}
-      {!isPending && !error && <pre>{JSON.stringify(recipes, null, 2)}</pre>}
+      {!isPending &&
+        !error &&
+        recipes &&
+        (recipes.length === 0 ? (
+          <p>No recipes found.</p>
+        ) : (
+          <ul>
+            {recipes.map((recipe) => (
+              <li key={recipe.id}>
+                <article>
+                  <h2>
+                    <Link to={`/recipe/${recipe.id}`}>{recipe.name}</Link>
+                  </h2>
+                  {recipe.imageId !== null && (
+                    <img
+                      src={`/api/media/${recipe.imageId}/content`}
+                      width="150"
+                      alt={recipe.name}
+                    />
+                  )}
+                  <p>
+                    {recipe.cuisine} · {recipe.mealTypes.join(', ')}
+                  </p>
+                  <dl>
+                    <dt>Prep time</dt>
+                    <dd>{recipe.prepTimeMinutes} minutes</dd>
+                    <dt>Cook time</dt>
+                    <dd>{recipe.cookTimeMinutes} minutes</dd>
+                    <dt>Servings</dt>
+                    <dd>{recipe.servings}</dd>
+                    <dt>Difficulty</dt>
+                    <dd>{recipe.difficulty}</dd>
+                    <dt>Calories per serving</dt>
+                    <dd>{recipe.caloriesPerServing}</dd>
+                    <dt>Rating</dt>
+                    <dd>{recipe.rating === null ? 'Not rated' : recipe.rating}</dd>
+                    <dt>Reviews</dt>
+                    <dd>{recipe.reviewCount}</dd>
+                  </dl>
+                </article>
+              </li>
+            ))}
+          </ul>
+        ))}
     </div>
   );
 }

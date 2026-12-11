@@ -6,6 +6,8 @@
     "data-access"
   ],
   "scripts": {
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
     "dev": "npm run build:data-access && concurrently --kill-others-on-fail --names api,web,data-access \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:data-access\"",
     "dev:web": "npm run dev -w apps/web",
     "dev:api": "npm run start:dev -w apps/api",
@@ -21,8 +23,6 @@
     "db:migrate": "npm run db:migrate -w data-access",
     "db:import": "npm run db:import -w data-access",
     "db:studio": "npm run db:studio -w data-access",
-    "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down",
     "test:api": "npm run test -w apps/api",
     "test:integration": "npm run test:integration -w data-access",
     "test:web": "npm run test -w apps/web",
