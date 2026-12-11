@@ -1,32 +1,222 @@
-#root {
+:root {
   font-family: Arial, Helvetica, sans-serif;
-  max-width: 1280px;
-  margin: 2rem;
+  color: #23332f;
+  background: #f6f7f3;
+  font-synthesis: none;
 }
 
-h1 {
-  font-size: 2.25rem;
-  margin-bottom: 2rem;
+* {
+  box-sizing: border-box;
 }
 
-.nav {
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+header {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #dce4dd;
+}
+
+header h1 {
+  margin: 0;
+  color: #245c4e;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+
+main {
+  padding-top: 2rem;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: #245c4e;
+}
+
+a:hover {
+  color: #173e34;
+}
+
+a:focus-visible {
+  outline: 2px solid #245c4e;
+  outline-offset: 3px;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #dce4dd;
+  border-radius: 12px;
+}
+
+.form-layout > div {
+  min-width: 0;
+}
+
+.form-layout .MuiTextField-root,
+.form-layout .MuiAutocomplete-root {
+  width: 100%;
+}
+
+.form-layout .filter-group,
+.form-layout .form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-layout .MuiTypography-root {
+  margin-bottom: 0.4rem;
+  color: #53645d;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-layout .MuiToggleButtonGroup-root {
   display: flex;
-  gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-.nav-link {
-  color: #374151;
-  font-size: 1.25rem;
-  font-weight: 500;
+.form-layout .MuiToggleButtonGroup-grouped {
+  margin: 0;
+  border: 1px solid #d1dcd4;
+  border-radius: 6px;
+}
+
+.form-layout .MuiToggleButton-root.Mui-selected {
+  color: #245c4e;
+  background: #e4efe8;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.form-actions .MuiButton-contained {
+  background: #245c4e;
+}
+
+.form-actions .MuiButton-contained:hover {
+  background: #173e34;
+}
+
+.form-actions .MuiButton-outlined {
+  color: #245c4e;
+  border-color: #9eb7a8;
+}
+
+.recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe-list a {
   text-decoration: none;
 }
 
-.nav-link:hover {
-  text-decoration: underline;
+.recipe-list article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #dce4dd;
+  border-radius: 12px;
 }
 
-.nav-link.active {
+.recipe-list h2 {
+  margin: 1rem 0 0;
+  font-size: 1.2rem;
+}
+
+.recipe-list img {
+  order: -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.recipe-list p,
+.recipe-detail > p {
+  color: #64736a;
+}
+
+.recipe-list dl,
+.recipe-detail dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+dt {
+  color: #64736a;
+}
+
+dd {
+  margin: 0;
+  text-align: right;
   font-weight: 600;
+}
+
+.recipe-detail {
+  max-width: 760px;
+}
+
+.recipe-detail > img {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  border-radius: 12px;
+}
+
+.recipe-detail dl {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #dce4dd;
+  border-radius: 12px;
+}
+
+.recipe-detail section {
+  margin-top: 2rem;
+  line-height: 1.7;
+}
+
+.recipe-detail li + li {
+  margin-top: 0.5rem;
+}
+
+.MuiPagination-root {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  #root {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .form-layout {
+    padding: 1rem;
+  }
 }

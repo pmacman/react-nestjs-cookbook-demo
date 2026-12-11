@@ -105,7 +105,8 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
         {errors.ingredients && <Alert severity="error">{errors.ingredients.message}</Alert>}
       </div>
 
-      <div>
+      <div className="filter-group">
+        <Typography component="legend">Difficulty</Typography>
         <Controller
           name="difficultyId"
           control={control}
@@ -131,7 +132,7 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
         />
       </div>
 
-      <div>
+      <div className="filter-group">
         <Typography component="legend">Minimum Rating</Typography>
         <Controller
           name="minRating"
@@ -147,7 +148,8 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
         />
       </div>
 
-      <div>
+      <div className="filter-group">
+        <Typography component="legend">Meal types</Typography>
         <Controller
           name="mealTypeIds"
           control={control}
@@ -188,14 +190,11 @@ function RecipeFilters({ onSubmit }: RecipeFiltersProps) {
         />
       </div>
 
-      <div>
+      <div className="form-actions">
         <Button type="submit" variant="contained" color="primary">
           Search
         </Button>
-      </div>
-
-      <div>
-        <Button type="button" variant="contained" color="secondary" onClick={handleReset}>
+        <Button type="button" variant="outlined" onClick={handleReset}>
           Reset
         </Button>
       </div>

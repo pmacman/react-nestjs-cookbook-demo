@@ -40,6 +40,12 @@ function Recipe() {
     },
   });
 
+  const backButton = fromSearch ? (
+    <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate(-1)}>
+      Back
+    </Button>
+  ) : null;
+
   if (!id || recipe === null) {
     return <NotFoundPage status={404} message="Recipe not found." />;
   }
@@ -47,22 +53,23 @@ function Recipe() {
   return (
     <div>
       {isPending && <p>Loading recipe...</p>}
+
       {error && <p role="alert">{error.message}</p>}
+
       {!isPending && !error && recipe && (
-        <article>
-          {fromSearch && (
-            <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate(-1)}>
-              Back
-            </Button>
-          )}
+        <article className="recipe-detail">
+          {backButton}
 
           <h1>{recipe.name}</h1>
+
           {recipe.imageId !== null && (
             <img src={`/api/media/${recipe.imageId}/content`} width="400" alt={recipe.name} />
           )}
+
           <p>
             {recipe.cuisine} · {recipe.mealTypes.join(', ')}
           </p>
+
           <dl>
             <dt>Prep time</dt>
             <dd>{recipe.prepTimeMinutes} minutes</dd>
@@ -72,12 +79,16 @@ function Recipe() {
                 <dd>{recipe.cookTimeMinutes} minutes</dd>
               </>
             )}
+
             <dt>Servings</dt>
             <dd>{recipe.servings}</dd>
+
             <dt>Difficulty</dt>
             <dd>{recipe.difficulty}</dd>
+
             <dt>Calories per serving</dt>
             <dd>{recipe.caloriesPerServing}</dd>
+
             {recipe.rating !== null && (
               <>
                 <dt>Rating</dt>
@@ -87,22 +98,28 @@ function Recipe() {
               </>
             )}
           </dl>
+
           <section>
             <h2>Ingredients</h2>
+
             <ul>
               {recipe.ingredients.map((ingredient, index) => (
                 <li key={index}>{ingredient}</li>
               ))}
             </ul>
           </section>
+
           <section>
             <h2>Instructions</h2>
+
             <ol>
               {recipe.instructions.map((instruction, index) => (
                 <li key={index}>{instruction}</li>
               ))}
             </ol>
           </section>
+
+          {backButton}
         </article>
       )}
     </div>
