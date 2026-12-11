@@ -1,5 +1,5 @@
 import Navigation from '@/components/Navigation';
-import { Outlet } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router-dom';
 import './App.css';
 
 function Root() {
@@ -11,6 +11,7 @@ function Root() {
 
       <main>
         <Outlet />
+        <ScrollRestoration />
       </main>
     </div>
   );

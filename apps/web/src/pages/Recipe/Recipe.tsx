@@ -1,11 +1,24 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { NotFoundPage } from '@/pages/NotFound';
 import type { RecipeDetailDto } from '@cookbook/data-access/models';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import Button from '@mui/material/Button';
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 function Recipe() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const state: unknown = location.state;
+
+  const fromSearch =
+    typeof state === 'object' &&
+    state !== null &&
+    'fromSearch' in state &&
+    state.fromSearch === true;
+
   const {
     data: recipe,
     error,
@@ -37,6 +50,12 @@ function Recipe() {
       {error && <p role="alert">{error.message}</p>}
       {!isPending && !error && recipe && (
         <article>
+          {fromSearch && (
+            <Button startIcon={<ArrowBackIcon />} onClick={() => void navigate(-1)}>
+              Back
+            </Button>
+          )}
+
           <h1>{recipe.name}</h1>
           {recipe.imageId !== null && (
             <img src={`/api/media/${recipe.imageId}/content`} width="400" alt={recipe.name} />
@@ -47,8 +66,12 @@ function Recipe() {
           <dl>
             <dt>Prep time</dt>
             <dd>{recipe.prepTimeMinutes} minutes</dd>
-            <dt>Cook time</dt>
-            <dd>{recipe.cookTimeMinutes} minutes</dd>
+            {recipe.cookTimeMinutes !== 0 && (
+              <>
+                <dt>Cook time</dt>
+                <dd>{recipe.cookTimeMinutes} minutes</dd>
+              </>
+            )}
             <dt>Servings</dt>
             <dd>{recipe.servings}</dd>
             <dt>Difficulty</dt>
