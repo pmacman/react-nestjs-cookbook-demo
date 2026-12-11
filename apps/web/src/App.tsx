@@ -1,4 +1,3 @@
-import Navigation from '@/components/Navigation';
 import { Outlet, ScrollRestoration } from 'react-router-dom';
 import './App.css';
 
@@ -6,7 +5,7 @@ function Root() {
   return (
     <div>
       <header>
-        <Navigation />
+        <h1>Cookbook</h1>
       </header>
 
       <main>
