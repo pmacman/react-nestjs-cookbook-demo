@@ -1,43 +1,58 @@
-# React NestJS Cookbook Demo
+# Cookbook Demo
 
-## ℹ️ Overview
+A full-stack demonstration project for browsing, searching, and filtering recipes. The project showcases a React frontend, a NestJS REST API, and a framework-independent data access layer backed by PostgreSQL.
 
-## Database import
+This project is intended for demonstration and experimentation rather than production use.
 
-Set `DATABASE_URL` in `data-access/.env` (or in the environment), run `npm run db:migrate`,
-then run `npm run db:import` from the repository root. **This replaces all data in all
-tables in the PostgreSQL `public` schema and resets their identity sequences.** Migration
-history in Drizzle's separate `drizzle` schema is preserved. The import runs in a single
-transaction, so an error rolls back the truncation and inserts.
+## Technology Stack
 
-The importer reads `data-access/data/cookbook.json` and requires exactly one numbered WebP
-image per recipe in `data-access/data/images`: `1.webp` for the first recipe, `2.webp` for
-the second, and so on. It stores image bytes in the database.
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Material UI (MUI) |
+| Routing and data fetching | React Router, TanStack Query |
+| Forms | React Hook Form |
+| Backend | NestJS, Node.js, TypeScript |
+| Data access | Drizzle ORM, node-postgres |
+| Database | PostgreSQL, Docker Compose |
+| Development tooling | npm workspaces, Vitest, ESLint, Prettier |
 
-## API
+## Project Structure
 
-Run `npm run build -w data-access` before starting the API. `npm run dev:api` loads
-`data-access/.env` if present; alternatively, set `DATABASE_URL` in the process
-environment. The `GET /api/cuisines` endpoint returns all cuisines ordered by name.
+The project is organized as a monorepo using npm workspaces, with three primary workspaces:
 
-`GET /api/recipes` returns all recipes ordered by ID. `GET /api/recipes/search`
-accepts optional `difficultyId`, `cuisineId`, `mealTypeIds`, `minRating`, `name`,
-`ingredients`, `offset`, and `limit` query parameters and returns matches ordered by
-name. Repeat `mealTypeIds` for multiple IDs, for example
-`?mealTypeIds=1&mealTypeIds=2`. IDs must be safe integers, `minRating` a finite
-number, and `offset` and `limit` non-negative safe integers. Invalid values return 400.
-Search returns `count` (all matching recipes), `page` (one-based), `results`,
-`totalPages`, `hasNext`, and `hasPrevious`. The API defaults to offset 0 and limit 20.
-For a positive limit, page is `floor(offset / limit) + 1` and total pages is
-`max(1, ceil(count / limit))`. A zero limit returns no results, page 1, one total
-page, and no next page. `hasPrevious` indicates an offset greater than zero.
-Repository searches without a limit return all remaining matches and report one page.
-`GET /api/recipes/:id` returns a recipe with its ingredients and instructions;
-an invalid ID returns 400 and a missing recipe returns 404.
+| Workspace | Responsibility |
+| --- | --- |
+| `apps/web` | React application for searching recipes and viewing recipe details. |
+| `apps/api` | NestJS REST API for recipe searches, lookup data, and media. |
+| `@cookbook/data-access` | Shared data models, Drizzle schemas, repositories, database migrations, and data import scripts. |
 
-API DTOs define the response fields independently of the database models. Recipe
-search query parameters are parsed and validated by the recipe search pipe.
+The data access layer is independent of NestJS, keeping database queries and persistence logic separate from the HTTP API.
 
-## 📄 License
+Recipe data is sourced from [DummyJSON](https://dummyjson.com/docs/recipes) and imported into PostgreSQL.
 
-MIT
+## Getting Started
+
+Requires Node.js, npm, and Docker with Docker Compose. Configure the local environment variables before initializing the database.
+
+From the repository root:
+
+```bash
+npm install
+npm run docker:up
+npm run db:migrate
+npm run db:import
+npm run dev
+```
+
+Default development URLs:
+
+- Web: http://localhost:5173/
+- API: http://localhost:3000/api
+
+To build the monorepo:
+
+```bash
+npm run build
+```
+
+The data import script is intended for a disposable development database and replaces existing application data.
