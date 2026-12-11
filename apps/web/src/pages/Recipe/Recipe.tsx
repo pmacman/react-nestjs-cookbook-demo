@@ -63,7 +63,11 @@ function Recipe() {
           <h1>{recipe.name}</h1>
 
           {recipe.imageId !== null && (
-            <img src={`/api/media/${recipe.imageId}/content`} width="400" alt={recipe.name} />
+            <img
+              src={`/api/media/${recipe.imageId}/content`}
+              style={{ maxWidth: '500px' }}
+              alt={recipe.name}
+            />
           )}
 
           <p>
