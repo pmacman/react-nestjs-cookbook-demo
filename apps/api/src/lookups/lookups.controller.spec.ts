@@ -1,5 +1,5 @@
+import { RecipeLookupDto } from '@cookup/data-access/models';
 import { Test, TestingModule } from '@nestjs/testing';
-import { RecipeLookupsDto } from '../../../../data-access/dist/models/recipe-lookup.dto.js';
 import { LookupsController } from './lookups.controller.js';
 import { LookupsService } from './lookups.service.js';
 
@@ -18,7 +18,7 @@ describe('LookupsController', () => {
   });
 
   it('returns lookups from the service', async () => {
-    const lookups: RecipeLookupsDto = {
+    const lookups: RecipeLookupDto = {
       cuisines: [{ id: 1, name: 'Italian' }],
       difficulties: [{ id: 1, name: 'Easy' }],
       mealTypes: [{ id: 1, name: 'Breakfast' }],

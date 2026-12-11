@@ -1,4 +1,4 @@
-import { RecipeLookupsDto } from '@cookbook/data-access/models';
+import { RecipeLookupDto } from '@cookbook/data-access/models';
 import {
   CuisineRepository,
   DifficultyRepository,
@@ -17,8 +17,8 @@ export class LookupsService {
     private readonly mealTypeRepository: MealTypeRepository,
   ) {}
 
-  async getLookups(): Promise<RecipeLookupsDto> {
-    const lookups: RecipeLookupsDto = {
+  async getLookups(): Promise<RecipeLookupDto> {
+    const lookups: RecipeLookupDto = {
       cuisines: await this.cuisineRepository.findAll(),
       difficulties: await this.difficultyRepository.findAll(),
       mealTypes: await this.mealTypeRepository.findAll(),

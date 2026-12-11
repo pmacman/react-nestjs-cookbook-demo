@@ -4,7 +4,9 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Pagination from '@mui/material/Pagination';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
-import RecipeSearchResults from './components/RecipeSearchResults/RecipeSearchResults';
+import RecipeFilters from './components/RecipeFilters';
+import RecipeSearchResults from './components/RecipeSearchResults';
+import type { SearchFormValues } from './models/search-form-values';
 
 const PAGE_SIZE = 10;
 
@@ -12,7 +14,7 @@ function RecipeSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get('page') ?? '1');
 
-  function handleChange(_: React.ChangeEvent<unknown>, value: number) {
+  function handlePageChange(_: React.ChangeEvent<unknown>, value: number) {
     setSearchParams((params) => {
       const next = new URLSearchParams(params);
 
@@ -24,6 +26,38 @@ function RecipeSearch() {
 
       return next;
     });
+  }
+
+  function handleSearch(values: SearchFormValues) {
+    const params = new URLSearchParams();
+
+    if (values.cuisineId !== null) {
+      params.set('cuisineId', String(values.cuisineId));
+    }
+
+    if (values.difficultyId !== null) {
+      params.set('difficultyId', String(values.difficultyId));
+    }
+
+    if (values.minRating !== null) {
+      params.set('minRating', String(values.minRating));
+    }
+
+    if (values.name.trim()) {
+      params.set('name', values.name.trim());
+    }
+
+    if (values.ingredients.trim()) {
+      params.set('ingredients', values.ingredients.trim());
+    }
+
+    for (const id of values.mealTypeIds) {
+      params.append('mealTypeIds', String(id));
+    }
+
+    console.log(params);
+
+    setSearchParams(params);
   }
 
   const { data, error, isPending, isPlaceholderData } = useQuery({
@@ -51,13 +85,15 @@ function RecipeSearch() {
 
       {data && (
         <>
+          <RecipeFilters onSubmit={handleSearch} />
+
           <RecipeSearchResults recipes={data.results} />
 
           {data.totalPages > 1 && (
             <Pagination
               count={data.totalPages}
               page={page}
-              onChange={handleChange}
+              onChange={handlePageChange}
               disabled={isPlaceholderData}
               color="primary"
             />

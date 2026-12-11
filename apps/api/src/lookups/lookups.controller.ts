@@ -1,4 +1,4 @@
-import { RecipeLookupsDto } from '@cookbook/data-access/models';
+import { RecipeLookupDto } from '@cookbook/data-access/models';
 import { Controller, Get, Inject } from '@nestjs/common';
 import { LookupsService } from './lookups.service.js';
 
@@ -10,7 +10,7 @@ export class LookupsController {
   ) {}
 
   @Get()
-  findAll(): Promise<RecipeLookupsDto> {
+  findAll(): Promise<RecipeLookupDto> {
     return this.lookupsService.getLookups();
   }
 }

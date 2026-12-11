@@ -1,10 +1,10 @@
 export interface RecipeSearchOptions {
-  difficultyId?: number;
   cuisineId?: number;
+  difficultyId?: number;
+  ingredients?: string;
   mealTypeIds?: number[];
   minRating?: number;
   name?: string;
-  ingredients?: string;
   /** Number of matching recipes to skip (defaults to 0). */
   offset?: number;
   /** Maximum number of matching recipes to return. */
